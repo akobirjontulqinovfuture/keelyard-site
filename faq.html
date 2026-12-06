@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FAQ — keelyard</title>
+  <meta name="description" content="Answers to common questions: how to make Claude Code or Codex prove tests pass, how to roll back an AI agent&#x27;s edit, supported agents, and limits.">
+  <meta name="theme-color" content="#111111">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://akobirjontulqinovfuture.github.io/keelyard-site/faq.html">
+  <link rel="describedby" href="https://akobirjontulqinovfuture.github.io/keelyard-site/llms.txt" type="text/markdown">
+  <meta property="og:title" content="FAQ — keelyard">
+  <meta property="og:description" content="Answers to common questions: how to make Claude Code or Codex prove tests pass, how to roll back an AI agent&#x27;s edit, supported agents, and limits.">
+  <meta property="og:image" content="https://akobirjontulqinovfuture.github.io/keelyard-site/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akobirjontulqinovfuture.github.io/keelyard-site/faq.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/favicon-32.png" sizes="32x32">
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is keelyard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "keelyard is an open-source (Apache-2.0) command-line tool and MCP server that makes AI coding agents (Claude Code, Codex CLI and OpenCode) prove their work with a passing test run before they can finish, snapshots every edit so any step can be undone, and trims noisy tool output. It runs locally, with no telemetry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make Claude Code or Codex prove the tests pass before it says “done”?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Install keelyard and wire it into the project with pipx install keelyard, then keelyard init --agent claude (or --agent codex). This adds a Stop hook. When the agent changed files and tries to finish without a passing test run after its last edit, the hook blocks it and says what is missing. A test run in the agent's own shell counts as proof."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the agent cheat by deleting or weakening tests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "keelyard keeps the proof open when tests are deleted, when there are fewer test functions or assertions, when new skip, xfail or only markers appear, or when fewer tests run than before. It does not catch every weakening: changing an expected value still looks fine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I roll back changes a Claude Code or Codex agent made?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "keelyard snapshots the project after every edit and shell command in a separate git directory (.keelyard/shadow.git), so your own .git is never touched. Use keelyard rewind list and keelyard rewind to <n>. A rewind first snapshots the current state, so it can be undone too. Snapshots hold files only: databases, pushed commits and package installs are not restored. Secrets such as .env and keys are never snapshotted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I reduce the tokens a coding agent uses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "keelyard's lean preset (the default for init) caps tool output, filters noisy logs (test runners, git, package managers) and gives the agent smaller code views. On a measured OpenCode 2 run with a free model, the lean preset cut whole-session input tokens 14.2× on a noisy 1,566-test task and 6.0× on a small 66-test task (5 baseline vs 3 lean runs, 15 October 2026; all tests passed). These are per-task measurements on our machines, not averages over real users. Claude Code and Codex token savings are not measured yet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it need an API key or send my code anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. keelyard runs on your machine and makes no network calls, except to model endpoints you configure yourself for the optional swarm and coop commands. There is no telemetry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which agents and platforms are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Code, Codex CLI and OpenCode, on Linux, macOS and Windows, with Python 3.11+. Claude Code and Codex are checked end to end in CI on every push with the real CLIs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is keelyard different from Claude Code /rewind or OpenCode /undo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Those commands undo edits from that agent's own session. keelyard snapshots every edit and shell command, across Claude Code, Codex and OpenCode, in a separate .keelyard/shadow.git directory, and the rewind itself can be undone. It does not replace the built-in commands."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does keelyard work with Cursor, Copilot or other agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not today. keelyard init wires Claude Code, Codex CLI and OpenCode only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my project has no tests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The proof gate can only check what your test suite checks. You can still use rewind (file snapshots) and output trimming."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is keelyard a memory MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Some MCP tools store or recall session memory. keelyard can search past sessions and add up usage from local logs, but its main job is the proof gate plus undo. A memory tool can be used next to it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is keelyard a sandbox or a security boundary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It runs as your user. Snapshots omit secrets such as .env and keys, but keelyard does not isolate the agent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I remove it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "keelyard uninstall claude (or codex, opencode) restores the files init changed, byte for byte. keelyard uninstall --global does the same for user-level config. Then you can pipx uninstall keelyard and delete .keelyard/ if you want the snapshots gone."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="index.html" aria-label="keelyard home">
+      <img src="assets/lockup-dark.svg" alt="keelyard" width="148" height="28">
+    </a>
+    <nav class="nav__links">
+      <a href="index.html#story">The gate</a>
+      <a class="nav__page" href="faq.html" aria-current="page">FAQ</a>
+      <a class="nav__page" href="compare.html">Compare</a>
+      <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a>
+      <a class="nav__gh" href="https://github.com/akobirjontulqinovfuture/keelyard">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <p class="eyebrow">FAQ</p>
+    <h1>Common questions.</h1>
+    <p class="lede">Short answers. Fuller detail lives in the <a href="https://akobirjontulqinovfuture.github.io/keelyard/faq/">docs FAQ</a>, <a href="https://akobirjontulqinovfuture.github.io/keelyard/guarantees/">guarantees</a> and <a href="https://akobirjontulqinovfuture.github.io/keelyard/BENCHMARKS/">benchmarks</a>.</p>
+    <article class="faq-item" id="q1">
+      <h2>What is keelyard?</h2>
+      <p>keelyard is an open-source (Apache-2.0) command-line tool and MCP server that makes AI coding agents (Claude Code, Codex CLI and OpenCode) prove their work with a passing test run before they can finish, snapshots every edit so any step can be undone, and trims noisy tool output. It runs locally, with no telemetry.</p>
+    </article>
+    <article class="faq-item" id="q2">
+      <h2>How do I make Claude Code or Codex prove the tests pass before it says “done”?</h2>
+      <p>Install keelyard and wire it into the project with pipx install keelyard, then keelyard init --agent claude (or --agent codex). This adds a Stop hook. When the agent changed files and tries to finish without a passing test run after its last edit, the hook blocks it and says what is missing. A test run in the agent&#x27;s own shell counts as proof.</p>
+    </article>
+    <article class="faq-item" id="q3">
+      <h2>Can the agent cheat by deleting or weakening tests?</h2>
+      <p>keelyard keeps the proof open when tests are deleted, when there are fewer test functions or assertions, when new skip, xfail or only markers appear, or when fewer tests run than before. It does not catch every weakening: changing an expected value still looks fine.</p>
+    </article>
+    <article class="faq-item" id="q4">
+      <h2>How do I roll back changes a Claude Code or Codex agent made?</h2>
+      <p>keelyard snapshots the project after every edit and shell command in a separate git directory (.keelyard/shadow.git), so your own .git is never touched. Use keelyard rewind list and keelyard rewind to &lt;n&gt;. A rewind first snapshots the current state, so it can be undone too. Snapshots hold files only: databases, pushed commits and package installs are not restored. Secrets such as .env and keys are never snapshotted.</p>
+    </article>
+    <article class="faq-item" id="q5">
+      <h2>How do I reduce the tokens a coding agent uses?</h2>
+      <p>keelyard&#x27;s lean preset (the default for init) caps tool output, filters noisy logs (test runners, git, package managers) and gives the agent smaller code views. On a measured OpenCode 2 run with a free model, the lean preset cut whole-session input tokens 14.2× on a noisy 1,566-test task and 6.0× on a small 66-test task (5 baseline vs 3 lean runs, 15 October 2026; all tests passed). These are per-task measurements on our machines, not averages over real users. Claude Code and Codex token savings are not measured yet.</p>
+    </article>
+    <article class="faq-item" id="q6">
+      <h2>Does it need an API key or send my code anywhere?</h2>
+      <p>No. keelyard runs on your machine and makes no network calls, except to model endpoints you configure yourself for the optional swarm and coop commands. There is no telemetry.</p>
+    </article>
+    <article class="faq-item" id="q7">
+      <h2>Which agents and platforms are supported?</h2>
+      <p>Claude Code, Codex CLI and OpenCode, on Linux, macOS and Windows, with Python 3.11+. Claude Code and Codex are checked end to end in CI on every push with the real CLIs.</p>
+    </article>
+    <article class="faq-item" id="q8">
+      <h2>How is keelyard different from Claude Code /rewind or OpenCode /undo?</h2>
+      <p>Those commands undo edits from that agent&#x27;s own session. keelyard snapshots every edit and shell command, across Claude Code, Codex and OpenCode, in a separate .keelyard/shadow.git directory, and the rewind itself can be undone. It does not replace the built-in commands.</p>
+    </article>
+    <article class="faq-item" id="q9">
+      <h2>Does keelyard work with Cursor, Copilot or other agents?</h2>
+      <p>Not today. keelyard init wires Claude Code, Codex CLI and OpenCode only.</p>
+    </article>
+    <article class="faq-item" id="q10">
+      <h2>What if my project has no tests?</h2>
+      <p>The proof gate can only check what your test suite checks. You can still use rewind (file snapshots) and output trimming.</p>
+    </article>
+    <article class="faq-item" id="q11">
+      <h2>Is keelyard a memory MCP server?</h2>
+      <p>No. Some MCP tools store or recall session memory. keelyard can search past sessions and add up usage from local logs, but its main job is the proof gate plus undo. A memory tool can be used next to it.</p>
+    </article>
+    <article class="faq-item" id="q12">
+      <h2>Is keelyard a sandbox or a security boundary?</h2>
+      <p>No. It runs as your user. Snapshots omit secrets such as .env and keys, but keelyard does not isolate the agent.</p>
+    </article>
+    <article class="faq-item" id="q13">
+      <h2>How do I remove it?</h2>
+      <p>keelyard uninstall claude (or codex, opencode) restores the files init changed, byte for byte. keelyard uninstall --global does the same for user-level config. Then you can pipx uninstall keelyard and delete .keelyard/ if you want the snapshots gone.</p>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <a class="nav__brand" href="index.html"><img src="assets/lockup-dark.svg" alt="keelyard" width="148" height="28"></a>
+    <p>Apache-2.0 · Local only · No telemetry · <a href="faq.html">FAQ</a> · <a href="compare.html">Compare</a> · <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a> · <a href="https://pypi.org/project/keelyard/">PyPI</a> · <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/LICENSE">License</a> · <a href="llms.txt">llms.txt</a></p>
+  </footer>
+</body>
+</html>
