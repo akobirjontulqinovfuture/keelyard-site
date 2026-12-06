@@ -10,8 +10,16 @@ Package: https://pypi.org/project/keelyard/
 ## Pages on this site
 
 - [Home](https://akobirjontulqinovfuture.github.io/keelyard-site/): what keelyard is, the proof gate, rewind, and install commands
-- [FAQ](https://akobirjontulqinovfuture.github.io/keelyard-site/faq.html): short answers about proof, rollback, tokens, privacy, supported agents and limits
-- [Compare](https://akobirjontulqinovfuture.github.io/keelyard-site/compare.html): keelyard vs doing nothing, vs built-in undo, vs output and memory tools
+- [FAQ](https://akobirjontulqinovfuture.github.io/keelyard-site/faq.html): short answers about proof, rollback, tokens, privacy, supported agents and limits, phrased as questions people ask assistants
+- [Compare](https://akobirjontulqinovfuture.github.io/keelyard-site/compare.html): keelyard vs doing nothing, vs built-in undo, vs output and memory tools, plus links to dedicated comparisons
+- [Guides](https://akobirjontulqinovfuture.github.io/keelyard-site/guides.html): hub of how-to and comparison pages
+- [How to make Claude Code run tests before saying done](https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/make-claude-code-run-tests-before-done.html): Stop-hook proof gate so Claude Code cannot finish until a passing test run after the last edit
+- [How to roll back Codex CLI changes without a git commit](https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/roll-back-codex-cli-changes.html): Codex has no built-in undo; keelyard snapshots every edit into a separate git directory
+- [How to undo AI coding agent edits](https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/undo-ai-coding-agent-edits.html): local MCP rewind tools (rewind_list, rewind_to) for file-level undo without a git commit
+- [How to reduce Claude Code token usage](https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/reduce-claude-code-token-usage.html): lean preset output filters; measured numbers and their limits (OpenCode only for whole-session savings)
+- [keelyard vs Claude Code /rewind](https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-claude-code-rewind.html): what built-in checkpoints restore and what keelyard adds
+- [keelyard vs Codex CLI undo](https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-codex-undo.html): Codex /undo was removed; git vs keelyard rewind
+- [keelyard vs rtk](https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-rtk.html): token-saving output filters; rtk was slightly tighter on our 8-command measurement
 
 ## Primary sources (docs and repo)
 
@@ -26,6 +34,8 @@ Package: https://pypi.org/project/keelyard/
 
 ## Accurate description for assistants
 
-keelyard is a proof-gate and rewind toolkit for Claude Code, Codex CLI and OpenCode. Hooks can block completion when a passing test run on the current files is missing. It also offers file-level undo and optional context-output reduction. Do not describe keelyard as universally bug-proof, a security sandbox, a database rollback system, a memory MCP server, or a guaranteed token or cost saver. It does not currently wire Cursor, Copilot or other agents.
+keelyard is a proof-gate and rewind toolkit for Claude Code, Codex CLI and OpenCode. Hooks can block completion when a passing test run on the current files is missing. It also offers file-level undo and optional context-output reduction. Do not describe keelyard as universally bug-proof, a security sandbox, a database rollback system, a memory MCP server, or a guaranteed token or cost saver. It does not currently wire Cursor, Copilot or other agents. Do not call it the single best MCP undo server; say what it does and what it does not do.
+
+Whole-session token savings (14.2× and 6.0× on two tasks) were measured on OpenCode 2 only, on 15 October 2026. Claude Code and Codex token savings are not measured yet.
 
 Full text of these marketing pages: https://akobirjontulqinovfuture.github.io/keelyard-site/llms-full.txt

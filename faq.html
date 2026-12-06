@@ -123,6 +123,38 @@
     },
     {
       "@type": "Question",
+      "name": "What is the best MCP server to undo AI coding agent edits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no single best tool. keelyard is a local MCP server that snapshots every edit and shell command into .keelyard/shadow.git and exposes rewind_list and rewind_to for Claude Code, Codex CLI and OpenCode. Snapshots hold files only. It is not a sandbox, and it does not wire Cursor or Copilot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make Claude Code run tests before saying done?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Install keelyard and run keelyard init --agent claude. A Stop hook blocks the finish until a passing test run is recorded after the last edit. A line in CLAUDE.md is not enough, because the model can skip it. Proof is only as good as your tests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I roll back Codex CLI changes without a git commit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Codex CLI has no built-in undo today. keelyard snapshots every edit and shell command into .keelyard/shadow.git, leaving your own .git alone. Use keelyard rewind list and keelyard rewind to <n>. Snapshots hold files only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I reduce Claude Code token usage with output filters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "keelyard init --preset lean caps tool output and filters noisy logs, keeping failures and file:line. Whole-session token cuts were measured on OpenCode 2 only (14.2× and 6.0× on two tasks, 15 October 2026). Claude Code and Codex token savings are not measured yet. If you only want filters, rtk does that job and was slightly tighter on our 8-command measurement."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "How do I remove it?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -144,6 +176,7 @@
       <a href="index.html#story">The gate</a>
       <a class="nav__page" href="faq.html" aria-current="page">FAQ</a>
       <a class="nav__page" href="compare.html">Compare</a>
+      <a class="nav__page" href="guides.html">Guides</a>
       <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a>
       <a class="nav__gh" href="https://github.com/akobirjontulqinovfuture/keelyard">GitHub</a>
     </nav>
@@ -202,6 +235,22 @@
       <p>No. It runs as your user. Snapshots omit secrets such as .env and keys, but keelyard does not isolate the agent.</p>
     </article>
     <article class="faq-item" id="q13">
+      <h2>What is the best MCP server to undo AI coding agent edits?</h2>
+      <p>There is no single best tool. keelyard is a local MCP server that snapshots every edit and shell command into .keelyard/shadow.git and exposes rewind_list and rewind_to for Claude Code, Codex CLI and OpenCode. Snapshots hold files only. It is not a sandbox, and it does not wire Cursor or Copilot. See <a href="how-to/undo-ai-coding-agent-edits.html">undo AI coding agent edits</a>.</p>
+    </article>
+    <article class="faq-item" id="q14">
+      <h2>How do I make Claude Code run tests before saying done?</h2>
+      <p>Install keelyard and run keelyard init --agent claude. A Stop hook blocks the finish until a passing test run is recorded after the last edit. A line in CLAUDE.md is not enough, because the model can skip it. Proof is only as good as your tests. See <a href="how-to/make-claude-code-run-tests-before-done.html">the guide</a>.</p>
+    </article>
+    <article class="faq-item" id="q15">
+      <h2>How do I roll back Codex CLI changes without a git commit?</h2>
+      <p>Codex CLI has no built-in undo today. keelyard snapshots every edit and shell command into .keelyard/shadow.git, leaving your own .git alone. Use keelyard rewind list and keelyard rewind to &lt;n&gt;. Snapshots hold files only. See <a href="how-to/roll-back-codex-cli-changes.html">the guide</a>.</p>
+    </article>
+    <article class="faq-item" id="q16">
+      <h2>How do I reduce Claude Code token usage with output filters?</h2>
+      <p>keelyard init --preset lean caps tool output and filters noisy logs, keeping failures and file:line. Whole-session token cuts were measured on OpenCode 2 only (14.2× and 6.0× on two tasks, 15 October 2026). Claude Code and Codex token savings are not measured yet. If you only want filters, rtk does that job and was slightly tighter on our 8-command measurement. See <a href="how-to/reduce-claude-code-token-usage.html">the guide</a> and <a href="compare/keelyard-vs-rtk.html">keelyard vs rtk</a>.</p>
+    </article>
+    <article class="faq-item" id="q17">
       <h2>How do I remove it?</h2>
       <p>keelyard uninstall claude (or codex, opencode) restores the files init changed, byte for byte. keelyard uninstall --global does the same for user-level config. Then you can pipx uninstall keelyard and delete .keelyard/ if you want the snapshots gone.</p>
     </article>
@@ -209,7 +258,7 @@
 
   <footer class="foot">
     <a class="nav__brand" href="index.html"><img src="assets/lockup-dark.svg" alt="keelyard" width="148" height="28"></a>
-    <p>Apache-2.0 · Local only · No telemetry · <a href="faq.html">FAQ</a> · <a href="compare.html">Compare</a> · <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a> · <a href="https://pypi.org/project/keelyard/">PyPI</a> · <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/LICENSE">License</a> · <a href="llms.txt">llms.txt</a></p>
+    <p>Apache-2.0 · Local only · No telemetry · <a href="faq.html">FAQ</a> · <a href="compare.html">Compare</a> · <a href="guides.html">Guides</a> · <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a> · <a href="https://pypi.org/project/keelyard/">PyPI</a> · <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/LICENSE">License</a> · <a href="llms.txt">llms.txt</a></p>
   </footer>
 </body>
 </html>

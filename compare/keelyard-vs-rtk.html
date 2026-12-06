@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>keelyard vs rtk — token-saving output filters</title>
+  <meta name="description" content="Compare keelyard and rtk for coding-agent output filters. On our 8-command measurement rtk was slightly tighter. keelyard also does a proof gate and rewind.">
+  <meta name="theme-color" content="#111111">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-rtk.html">
+  <link rel="describedby" href="https://akobirjontulqinovfuture.github.io/keelyard-site/llms.txt" type="text/markdown">
+  <meta property="og:title" content="keelyard vs rtk — token-saving output filters">
+  <meta property="og:description" content="Compare keelyard and rtk for coding-agent output filters. On our 8-command measurement rtk was slightly tighter. keelyard also does a proof gate and rewind.">
+  <meta property="og:image" content="https://akobirjontulqinovfuture.github.io/keelyard-site/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-rtk.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png" sizes="32x32">
+  <link rel="preload" href="../assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="../index.html" aria-label="keelyard home">
+      <img src="../assets/lockup-dark.svg" alt="keelyard" width="148" height="28">
+    </a>
+    <nav class="nav__links">
+      <a href="../index.html#story">The gate</a>
+      <a class="nav__page" href="../faq.html">FAQ</a>
+      <a class="nav__page" href="../compare.html" aria-current="page">Compare</a>
+      <a class="nav__page" href="../guides.html">Guides</a>
+      <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a>
+      <a class="nav__gh" href="https://github.com/akobirjontulqinovfuture/keelyard">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <p class="eyebrow">Compare</p>
+    <h1>keelyard vs rtk.</h1>
+    <p class="lede"><a href="https://github.com/rtk-ai/rtk">rtk</a> is a per-command output filter. If you only want to shrink tool logs, use rtk. keelyard also filters output, and it adds a proof gate and file rewind for Claude Code, Codex and OpenCode.</p>
+
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>rtk</th><th>keelyard</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Job</td><td>Per-command output filters</td><td>Proof gate and rewind, with output filters as part of the <code>lean</code> preset</td></tr>
+          <tr><td>8-command measurement (ours)</td><td>56,522 → 5,747 tokens</td><td>56,522 → 5,901 tokens</td></tr>
+          <tr><td>Whole-session token savings</td><td>Not compared here</td><td>Measured on OpenCode 2 only (14.2× and 6.0× on two tasks, 15 October 2026). Claude Code and Codex not measured yet</td></tr>
+          <tr><td>Test proof / “don’t say done yet”</td><td>No</td><td>Stop hook blocks the finish until a passing run after the last edit</td></tr>
+          <tr><td>Undo agent edits</td><td>No</td><td><code>keelyard rewind to &lt;n&gt;</code> from <code>.keelyard/shadow.git</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The 8-command numbers are our measurement, reported in the keelyard landscape and alternatives pages. They are not rtk’s own claim, and they are not averages over users. On that corpus rtk was slightly tighter.</p>
+
+    <h2>When to use which</h2>
+    <ul>
+      <li>Only output compression → rtk (or keelyard’s filters if you already have it installed).</li>
+      <li>Need the agent to prove tests passed, or to undo a step without a git commit → keelyard.</li>
+      <li>You can use both; they are not mutually exclusive.</li>
+    </ul>
+
+    <p class="fine">How-to: <a href="../how-to/reduce-claude-code-token-usage.html">reduce Claude Code token usage</a>. Source: <a href="https://akobirjontulqinovfuture.github.io/keelyard/alternatives/">alternatives</a>, <a href="https://akobirjontulqinovfuture.github.io/keelyard/BENCHMARKS/">benchmarks</a>.</p>
+  </main>
+
+  <footer class="foot">
+    <a class="nav__brand" href="../index.html"><img src="../assets/lockup-dark.svg" alt="keelyard" width="148" height="28"></a>
+    <p>Apache-2.0 · Local only · No telemetry · <a href="../faq.html">FAQ</a> · <a href="../compare.html">Compare</a> · <a href="../guides.html">Guides</a> · <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a> · <a href="https://pypi.org/project/keelyard/">PyPI</a> · <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/LICENSE">License</a> · <a href="../llms.txt">llms.txt</a></p>
+  </footer>
+</body>
+</html>

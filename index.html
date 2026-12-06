@@ -61,6 +61,7 @@
       <a href="#install">Install</a>
       <a class="nav__page" href="faq.html">FAQ</a>
       <a class="nav__page" href="compare.html">Compare</a>
+      <a class="nav__page" href="guides.html">Guides</a>
       <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a>
       <a class="nav__gh" href="https://github.com/akobirjontulqinovfuture/keelyard">GitHub <span data-stars hidden></span></a>
     </nav>
@@ -162,6 +163,31 @@ keelyard doctor</pre>
       <p class="fine">MCP tools cover proof, memory and code navigation. Every CLI command takes <code>--json</code>. Read what keelyard <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/docs/guarantees.md">guarantees and what it doesn’t</a> before you rely on it: snapshots undo files, not databases or deploys; proof is only as good as your tests.</p>
     </section>
 
+    
+    <section class="agents" id="guides">
+      <p class="eyebrow">05 — Guides</p>
+      <h2>Questions people ask.</h2>
+      <p class="lede lede--narrow">Short, factual pages for the usual Claude Code, Codex and OpenCode questions. Limits are stated on each page.</p>
+      <ul class="cards">
+        <li>
+          <h3>Prove tests passed</h3>
+          <p>Make Claude Code run tests before saying done, with a Stop hook the model cannot skip.</p>
+          <p><a href="how-to/make-claude-code-run-tests-before-done.html">Read the guide</a></p>
+        </li>
+        <li>
+          <h3>Undo without a commit</h3>
+          <p>Roll back Codex CLI changes, or any agent step, from a shadow git directory.</p>
+          <p><a href="how-to/roll-back-codex-cli-changes.html">Codex rollback</a> · <a href="how-to/undo-ai-coding-agent-edits.html">MCP rewind</a></p>
+        </li>
+        <li>
+          <h3>Fewer tokens</h3>
+          <p>Filter noisy tool output. Whole-session savings are measured on OpenCode; Claude Code is not measured yet.</p>
+          <p><a href="how-to/reduce-claude-code-token-usage.html">Token guide</a> · <a href="compare/keelyard-vs-rtk.html">vs rtk</a></p>
+        </li>
+      </ul>
+      <p class="fine">All guides and comparisons: <a href="guides.html">Guides</a> · <a href="compare.html">Compare</a> · <a href="faq.html">FAQ</a>.</p>
+    </section>
+
     <section class="cta" id="github">
       <h2>Star the repo.</h2>
       <p class="lede">Open source, Apache-2.0. Source, issues and docs live on GitHub.</p>
@@ -171,7 +197,7 @@ keelyard doctor</pre>
 
   <footer class="foot">
     <a class="nav__brand" href="#"><img src="assets/lockup-dark.svg" alt="keelyard" width="148" height="28"></a>
-    <p>Apache-2.0 · Local only · No telemetry · <a href="faq.html">FAQ</a> · <a href="compare.html">Compare</a> · <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a> · <a href="https://pypi.org/project/keelyard/">PyPI</a> · <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/LICENSE">License</a> · <a href="llms.txt">llms.txt</a></p>
+    <p>Apache-2.0 · Local only · No telemetry · <a href="faq.html">FAQ</a> · <a href="compare.html">Compare</a> · <a href="guides.html">Guides</a> · <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a> · <a href="https://pypi.org/project/keelyard/">PyPI</a> · <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/LICENSE">License</a> · <a href="llms.txt">llms.txt</a></p>
     <p class="credit">Promo music: “Mechanolith” by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </footer>
 

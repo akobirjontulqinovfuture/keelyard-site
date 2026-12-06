@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to reduce Claude Code token usage — keelyard lean filters</title>
+  <meta name="description" content="How to reduce Claude Code token usage by capping and filtering tool output. keelyard’s lean preset does this. Whole-session savings are measured on OpenCode only, not yet on Claude Code.">
+  <meta name="theme-color" content="#111111">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/reduce-claude-code-token-usage.html">
+  <link rel="describedby" href="https://akobirjontulqinovfuture.github.io/keelyard-site/llms.txt" type="text/markdown">
+  <meta property="og:title" content="How to reduce Claude Code token usage — keelyard lean filters">
+  <meta property="og:description" content="How to reduce Claude Code token usage by capping and filtering tool output. keelyard’s lean preset does this. Whole-session savings are measured on OpenCode only, not yet on Claude Code.">
+  <meta property="og:image" content="https://akobirjontulqinovfuture.github.io/keelyard-site/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/reduce-claude-code-token-usage.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png" sizes="32x32">
+  <link rel="preload" href="../assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "How to reduce Claude Code token usage",
+      "description": "Install keelyard’s lean preset to cap and filter noisy tool output in Claude Code. Whole-session token savings have been measured on OpenCode only, not yet on Claude Code.",
+      "url": "https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/reduce-claude-code-token-usage.html",
+      "tool": {
+        "@type": "HowToTool",
+        "name": "keelyard"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Install keelyard",
+          "text": "Install the CLI with pipx install keelyard (or pip install keelyard)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Enable the lean preset",
+          "text": "In your project, run keelyard init --preset lean. For Claude Code this sets output caps in .claude/settings.json (your own values win), adds a shell-output filter that keeps failures and file:line, and puts a file map in the session brief."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Read the limits",
+          "text": "Output-filter savings are measured on a fixed corpus and on 8 real commands. Whole-session input-token cuts (14.2× and 6.0×) were measured on OpenCode 2 only, on 15 October 2026. Claude Code and Codex token savings are not measured yet."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does keelyard save on Claude Code tokens?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For Claude Code, not measured yet. Output filters on a shipped corpus went 8,887 → 4,253 approx tokens (−52%). Whole-session cuts of 14.2× and 6.0× were measured on OpenCode 2 with a free model, 5 baseline vs 3 lean runs, 15 October 2026. These are per-task measurements on our machines, not averages over users."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="../index.html" aria-label="keelyard home">
+      <img src="../assets/lockup-dark.svg" alt="keelyard" width="148" height="28">
+    </a>
+    <nav class="nav__links">
+      <a href="../index.html#story">The gate</a>
+      <a class="nav__page" href="../faq.html">FAQ</a>
+      <a class="nav__page" href="../compare.html">Compare</a>
+      <a class="nav__page" href="../guides.html" aria-current="page">Guides</a>
+      <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a>
+      <a class="nav__gh" href="https://github.com/akobirjontulqinovfuture/keelyard">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <p class="eyebrow">How-to</p>
+    <h1>How to reduce Claude Code token usage.</h1>
+    <p class="lede">Most tokens in a coding session go to tool output (test logs, installs, <code>git</code> progress) and to re-reading files. Cap and filter that output, avoid repeat reads, and give the agent a small map of the project. keelyard’s <code>lean</code> preset does this for Claude Code, Codex and OpenCode.</p>
+
+    <pre>pipx install keelyard
+cd your-project
+keelyard init --preset lean</pre>
+    <p>For Claude Code, <code>lean</code> sets <code>BASH_MAX_OUTPUT_LENGTH=12000</code>, <code>MAX_MCP_OUTPUT_TOKENS=8000</code> and <code>DISABLE_NON_ESSENTIAL_MODEL_CALLS=1</code> in <code>.claude/settings.json</code> (your own values win), adds a shell-output filter that keeps every failure and <code>file:line</code> but drops noise, and puts a file map in the session brief. <code>keelyard uninstall claude</code> removes only what it added.</p>
+
+    <h2>How much does it save?</h2>
+    <p>Honest answer: <strong>for Claude Code, not measured yet.</strong> What is measured:</p>
+    <ul>
+      <li><strong>Output filtering (any agent):</strong> on the fixed log corpus shipped in the package, 8,887 → 4,253 approx tokens (−52%). Example: verbose failing <code>pytest</code> 1,811 → 658, <code>git clone</code> progress 2,101 → 220. Short logs stay the same. On 8 real commands (pytest, cargo, ruff, git log, and others) the filters saved 50,621 tokens. keelyard itself adds 2,103 tokens to a fresh session; that cost was repaid after 4 noisy commands (median) on our machines.</li>
+      <li><strong>Whole sessions on OpenCode:</strong> with <code>lean</code> v2, input tokens (cached + uncached) fell 14.2× on a task with a 1,566-test noisy suite (111,783 → 7,857 mean) and 6.0× on a small 66-test task (49,425 → 8,269), with all tests passing in every counted run. Conditions: one agent (OpenCode 2), one free model (<code>opencode/big-pickle</code>), 5 baseline and 3 lean runs per task, 15 October 2026. <code>lean</code> also turns off nine OpenCode built-in tools, which is a big part of the saving and means the agent can do less. Uncached input fell less (4.5× and 9.5×), and that is what paid models mostly bill.</li>
+    </ul>
+    <p>These are per-command and per-task measurements on our machines, not averages over real users. A session that runs no noisy command pays the 2,103 tokens and saves nothing.</p>
+
+    <h2>How do I reproduce the numbers?</h2>
+    <pre>git clone https://github.com/akobirjontulqinovfuture/keelyard &amp;&amp; cd keelyard
+pip install -e ".[dev]"
+make bench</pre>
+    <p><code>make bench</code> is offline and recomputes the session table from committed raw logs. <code>make bench-sessions</code> reruns the real OpenCode sessions (free model, slow). If you measure Claude Code or Codex, the project asks you to share results, good or bad, via a GitHub issue.</p>
+
+    <h2>What else cuts Claude Code tokens without keelyard?</h2>
+    <ul>
+      <li>Keep <code>CLAUDE.md</code> short; it is sent with every request.</li>
+      <li>Ask for quiet test output (<code>pytest -q</code>, silent installs).</li>
+      <li><code>/compact</code> long sessions, or start a fresh session per task.</li>
+      <li>If you only want per-command output filters, <a href="../compare/keelyard-vs-rtk.html">rtk</a> does that job; on our 8-command measurement it was slightly tighter (56,522 → 5,747 tokens, vs 5,901 for keelyard).</li>
+    </ul>
+
+    <p class="fine">Full data: <a href="https://akobirjontulqinovfuture.github.io/keelyard/BENCHMARKS/">Benchmarks</a>. Docs how-to: <a href="https://akobirjontulqinovfuture.github.io/keelyard/how-to/reduce-claude-code-token-usage/">reduce Claude Code token usage</a>. Compare: <a href="../compare/keelyard-vs-rtk.html">keelyard vs rtk</a>.</p>
+  </main>
+
+  <footer class="foot">
+    <a class="nav__brand" href="../index.html"><img src="../assets/lockup-dark.svg" alt="keelyard" width="148" height="28"></a>
+    <p>Apache-2.0 · Local only · No telemetry · <a href="../faq.html">FAQ</a> · <a href="../compare.html">Compare</a> · <a href="../guides.html">Guides</a> · <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a> · <a href="https://pypi.org/project/keelyard/">PyPI</a> · <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/LICENSE">License</a> · <a href="../llms.txt">llms.txt</a></p>
+  </footer>
+</body>
+</html>
