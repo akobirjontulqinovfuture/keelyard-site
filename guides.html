@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guides — how to prove, undo and save tokens with keelyard</title>
+  <meta name="description" content="How-to guides and comparisons: make Claude Code run tests before saying done, roll back Codex CLI changes without a git commit, undo AI coding-agent edits, and reduce token usage.">
+  <meta name="theme-color" content="#111111">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://akobirjontulqinovfuture.github.io/keelyard-site/guides.html">
+  <link rel="describedby" href="https://akobirjontulqinovfuture.github.io/keelyard-site/llms.txt" type="text/markdown">
+  <meta property="og:title" content="Guides — how to prove, undo and save tokens with keelyard">
+  <meta property="og:description" content="How-to guides and comparisons: make Claude Code run tests before saying done, roll back Codex CLI changes without a git commit, undo AI coding-agent edits, and reduce token usage.">
+  <meta property="og:image" content="https://akobirjontulqinovfuture.github.io/keelyard-site/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akobirjontulqinovfuture.github.io/keelyard-site/guides.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/favicon-32.png" sizes="32x32">
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "keelyard guides",
+  "url": "https://akobirjontulqinovfuture.github.io/keelyard-site/guides.html",
+  "description": "How-to guides and comparisons for keelyard with Claude Code, Codex and OpenCode.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "keelyard",
+    "url": "https://akobirjontulqinovfuture.github.io/keelyard-site/"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="index.html" aria-label="keelyard home">
+      <img src="assets/lockup-dark.svg" alt="keelyard" width="148" height="28">
+    </a>
+    <nav class="nav__links">
+      <a href="index.html#story">The gate</a>
+      <a class="nav__page" href="faq.html">FAQ</a>
+      <a class="nav__page" href="compare.html">Compare</a>
+      <a class="nav__page" href="guides.html" aria-current="page">Guides</a>
+      <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a>
+      <a class="nav__gh" href="https://github.com/akobirjontulqinovfuture/keelyard">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <p class="eyebrow">Guides</p>
+    <h1>How to prove, undo and trim.</h1>
+    <p class="lede">Short guides for the questions people ask about Claude Code, Codex and OpenCode. Each one is factual and points at the <a href="https://akobirjontulqinovfuture.github.io/keelyard/">full docs</a>. keelyard is a local CLI and MCP server. It is not a sandbox, and it does not undo databases or pushed commits.</p>
+
+    <h2>How-to</h2>
+    <ul class="guides-list">
+      <li>
+        <h2><a href="how-to/make-claude-code-run-tests-before-done.html">How to make Claude Code run tests before saying done</a></h2>
+        <p>A Stop hook blocks the finish until a passing test run is recorded after the last edit. The same gate wires Codex and OpenCode.</p>
+      </li>
+      <li>
+        <h2><a href="how-to/roll-back-codex-cli-changes.html">How to roll back Codex CLI changes without a git commit</a></h2>
+        <p>Codex has no built-in undo today. keelyard snapshots every edit and shell command into a separate git directory.</p>
+      </li>
+      <li>
+        <h2><a href="how-to/undo-ai-coding-agent-edits.html">How to undo AI coding agent edits (MCP rewind)</a></h2>
+        <p>A local MCP server exposes rewind_list and rewind_to so you can restore files after any agent step, including shell-made changes.</p>
+      </li>
+      <li>
+        <h2><a href="how-to/reduce-claude-code-token-usage.html">How to reduce Claude Code token usage</a></h2>
+        <p>Cap and filter noisy tool output. Whole-session savings are measured on OpenCode only; Claude Code and Codex are not measured yet.</p>
+      </li>
+    </ul>
+
+    <h2>Compare</h2>
+    <ul class="guides-list">
+      <li>
+        <h2><a href="compare/keelyard-vs-claude-code-rewind.html">keelyard vs Claude Code /rewind</a></h2>
+        <p>What built-in checkpoints restore, what they miss, and what keelyard adds. The built-in command stays useful.</p>
+      </li>
+      <li>
+        <h2><a href="compare/keelyard-vs-codex-undo.html">keelyard vs Codex CLI undo</a></h2>
+        <p>Codex’s experimental /undo was removed. How to roll back Codex file changes without committing first.</p>
+      </li>
+      <li>
+        <h2><a href="compare/keelyard-vs-rtk.html">keelyard vs rtk for token-saving filters</a></h2>
+        <p>On our 8-command measurement rtk was slightly tighter. keelyard also does a proof gate and rewind.</p>
+      </li>
+      <li>
+        <h2><a href="compare.html">All comparisons</a></h2>
+        <p>vs doing nothing, vs built-in undo, vs output, context and memory tools, and when keelyard is not the right tool.</p>
+      </li>
+    </ul>
+
+    <p class="fine">Also see the <a href="faq.html">FAQ</a> and the <a href="https://akobirjontulqinovfuture.github.io/keelyard/faq/">docs FAQ</a>.</p>
+  </main>
+
+  <footer class="foot">
+    <a class="nav__brand" href="index.html"><img src="assets/lockup-dark.svg" alt="keelyard" width="148" height="28"></a>
+    <p>Apache-2.0 · Local only · No telemetry · <a href="faq.html">FAQ</a> · <a href="compare.html">Compare</a> · <a href="guides.html">Guides</a> · <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a> · <a href="https://pypi.org/project/keelyard/">PyPI</a> · <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/LICENSE">License</a> · <a href="llms.txt">llms.txt</a></p>
+  </footer>
+</body>
+</html>

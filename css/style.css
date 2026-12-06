@@ -189,3 +189,15 @@ h3{font-size:15px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;
 @media (max-width:900px){
   .page{padding:16vh 6vw 10vh}
 }
+
+.page pre{
+  max-width:68ch;margin:16px 0 28px;padding:18px 20px;
+  border:1px solid var(--line);background:var(--panel);
+  white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.7;color:var(--ink);
+}
+.page .cards{margin-top:8px}
+.page .cards a{text-decoration:none}
+.guides-list{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:12px}
+.guides-list li{border:1px solid var(--line);background:var(--panel);padding:20px 22px}
+.guides-list h2{font-size:18px;margin:0 0 8px;letter-spacing:0;text-transform:none}
+.guides-list p{margin:0}

@@ -2,18 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://akobirjontulqinovfuture.github.io/keelyard-site/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://akobirjontulqinovfuture.github.io/keelyard-site/faq.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://akobirjontulqinovfuture.github.io/keelyard-site/compare.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://akobirjontulqinovfuture.github.io/keelyard-site/guides.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/make-claude-code-run-tests-before-done.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/roll-back-codex-cli-changes.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/undo-ai-coding-agent-edits.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/reduce-claude-code-token-usage.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-claude-code-rewind.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-codex-undo.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-rtk.html</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://akobirjontulqinovfuture.github.io/keelyard-site/llms.txt</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>

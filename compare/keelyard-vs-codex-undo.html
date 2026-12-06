@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>keelyard vs Codex CLI undo — roll back without a commit</title>
+  <meta name="description" content="Codex CLI has no built-in undo today. Compare git, a removed /undo, and keelyard rewind for rolling back Codex file changes without a commit.">
+  <meta name="theme-color" content="#111111">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-codex-undo.html">
+  <link rel="describedby" href="https://akobirjontulqinovfuture.github.io/keelyard-site/llms.txt" type="text/markdown">
+  <meta property="og:title" content="keelyard vs Codex CLI undo — roll back without a commit">
+  <meta property="og:description" content="Codex CLI has no built-in undo today. Compare git, a removed /undo, and keelyard rewind for rolling back Codex file changes without a commit.">
+  <meta property="og:image" content="https://akobirjontulqinovfuture.github.io/keelyard-site/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-codex-undo.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png" sizes="32x32">
+  <link rel="preload" href="../assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="../index.html" aria-label="keelyard home">
+      <img src="../assets/lockup-dark.svg" alt="keelyard" width="148" height="28">
+    </a>
+    <nav class="nav__links">
+      <a href="../index.html#story">The gate</a>
+      <a class="nav__page" href="../faq.html">FAQ</a>
+      <a class="nav__page" href="../compare.html" aria-current="page">Compare</a>
+      <a class="nav__page" href="../guides.html">Guides</a>
+      <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a>
+      <a class="nav__gh" href="https://github.com/akobirjontulqinovfuture/keelyard">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <p class="eyebrow">Compare</p>
+    <h1>keelyard vs Codex CLI undo.</h1>
+    <p class="lede">Codex CLI does not currently ship an undo command. Its experimental <code>/undo</code> was removed in 2026 and Codex reports the feature as unavailable (<a href="https://github.com/openai/codex/issues/9203">openai/codex#9203</a>). The practical options are git, or a separate snapshot tool such as keelyard.</p>
+
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr><th>Option</th><th>What it restores</th><th>Gaps</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Codex <code>/undo</code></td><td>Nothing today</td><td>Removed in 2026</td></tr>
+          <tr><td><code>git stash</code> / checkout / reset</td><td>The last commit</td><td>Work since the last commit is lost; untracked files need extra flags; easy to lose your own edits too</td></tr>
+          <tr><td>Commit after every step</td><td>Anything committed</td><td>Noisy history, and agents do not reliably commit</td></tr>
+          <tr><td>keelyard rewind</td><td>Project files after every edit or shell command</td><td>Files only: databases, pushed commits, package installs and anything outside the project are not restored; files over 20 MB are skipped</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>keelyard snapshots go to <code>.keelyard/shadow.git</code>. Your own <code>.git</code> is never touched. In Codex, run <code>keelyard init --agent codex --codex-project-mcp</code>, then type <code>/hooks</code> once to trust the hooks. The Codex path is checked in CI against a real Codex CLI binary, with a local scripted model and no API key.</p>
+
+    <h2>Does keelyard also verify tests?</h2>
+    <p>Yes. The same install adds a Stop hook that blocks Codex from finishing until a passing test run after the last edit is recorded. That is separate from rewind. Proof is only as good as your tests.</p>
+
+    <p class="fine">How-to: <a href="../how-to/roll-back-codex-cli-changes.html">roll back Codex CLI changes without a git commit</a>. Docs: <a href="https://akobirjontulqinovfuture.github.io/keelyard/codex/">Codex in 2 minutes</a>.</p>
+  </main>
+
+  <footer class="foot">
+    <a class="nav__brand" href="../index.html"><img src="../assets/lockup-dark.svg" alt="keelyard" width="148" height="28"></a>
+    <p>Apache-2.0 · Local only · No telemetry · <a href="../faq.html">FAQ</a> · <a href="../compare.html">Compare</a> · <a href="../guides.html">Guides</a> · <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a> · <a href="https://pypi.org/project/keelyard/">PyPI</a> · <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/LICENSE">License</a> · <a href="../llms.txt">llms.txt</a></p>
+  </footer>
+</body>
+</html>

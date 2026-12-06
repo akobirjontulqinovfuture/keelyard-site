@@ -5,133 +5,821 @@ Docs: https://akobirjontulqinovfuture.github.io/keelyard/
 This site: https://akobirjontulqinovfuture.github.io/keelyard-site/
 Package: https://pypi.org/project/keelyard/
 
+
+---
+
 ## Home
 
-keelyard is a local Python CLI and MCP server that stops Claude Code, Codex and OpenCode from finishing until a passing test run proves their work. Every edit is snapshotted, so any step can be undone. It runs locally, with no telemetry. Apache-2.0.
+URL: https://akobirjontulqinovfuture.github.io/keelyard-site/
 
-Install:
+keelyard — Agents can't lie about tests
 
-```bash
+Skip to content
+
+The gate
+Rewind
+Install
+FAQ
+Compare
+Guides
+Docs
+GitHub 
+
+Local CLI + MCP server for Claude Code, Codex and OpenCode
+
+Agents can’t lie about tests.
+
+keelyard stops a coding agent from finishing until a passing test run proves the work on the current files. Every edit is snapshotted, so any step can be undone. It runs locally, with no telemetry.
+
+Install
+Star on GitHub 
+
+01 — The proof gate
+
+The agent edits.
+
+Every change is snapshotted as it happens.
+
+Edit
+
+Gate blocks
+
+Tests pass
+
+Done
+
+keelyard · proof
+
+02 — Snapshots
+
+Undo any step.
+
+Every edit is written into .keelyard/shadow.git. Your own .git is never read or written by rewind. Secrets (.env, keys) are never snapshotted. keelyard rewind to <n> is itself undoable.
+
+01init
+
+02edits
+
+03tests deleted
+
+04tried to stop
+
+Snapshot 1 — starting point.
+
+keelyard rewind to 2
+
+03 — Quickstart
+
+Thirty seconds.
+
+Install with pipx (or pip install keelyard). init --preset lean wires Claude Code, Codex and OpenCode and uses the fewest tokens. keelyard doctor checks the hookup. keelyard uninstall gives your config files back byte for byte.
+
+install
+Copy
+
 pipx install keelyard
 cd your-project
 keelyard init --preset lean
 keelyard doctor
-```
 
-Or `pip install keelyard`. `init --preset lean` wires Claude Code, Codex and OpenCode and uses the fewest tokens. `keelyard uninstall` gives your config files back byte for byte. Global wiring: `keelyard init --global`, then `keelyard doctor --json` should return `"ok": true`. Latest main: `pipx install git+https://github.com/akobirjontulqinovfuture/keelyard`.
+Global wiring: keelyard init --global, then keelyard doctor --json should return "ok": true. Latest main: pipx install git+https://github.com/akobirjontulqinovfuture/keelyard.
 
-### Proof gate
+04 — Agents
 
-The agent is stopped from finishing until a passing test run proves the work on the current files.
+Claude Code, Codex, OpenCode.
 
-### Rewind
+keelyard init writes the hooks and the MCP server entry for you. keelyard doctor checks them. CI runs on Linux, macOS and Windows.
 
-Every edit is written into `.keelyard/shadow.git`. Your own `.git` is never read or written by rewind. Secrets (`.env`, keys) are never snapshotted. `keelyard rewind to <n>` is itself undoable.
+Claude Code
 
-### Agents
+Hooks in .claude/settings.json, MCP in .mcp.json, plus a CLAUDE.md block.
 
-`keelyard init` writes the hooks and the MCP server entry. `keelyard doctor` checks them. CI runs on Linux, macOS and Windows.
+keelyard init --agent claude
 
-- Claude Code: hooks in `.claude/settings.json`, MCP in `.mcp.json`, plus a CLAUDE.md block. `keelyard init --agent claude`
-- Codex: hooks in `.codex/hooks.json`. MCP in Codex config; use `--codex-project-mcp` for a project entry. Type `/hooks` once to trust them. `keelyard init --agent codex --codex-project-mcp`
-- OpenCode: plugin at `.opencode/plugins/keelyard.js`, MCP in `opencode.json`. `keelyard init --agent opencode`
+Codex
 
-MCP tools cover proof, memory and code navigation. Every CLI command takes `--json`. Snapshots undo files, not databases or deploys; proof is only as good as your tests. See https://github.com/akobirjontulqinovfuture/keelyard/blob/main/docs/guarantees.md
+Hooks in .codex/hooks.json. MCP in Codex config; use --codex-project-mcp for a project entry. Type /hooks once to trust them.
+
+keelyard init --agent codex --codex-project-mcp
+
+OpenCode
+
+Plugin at .opencode/plugins/keelyard.js, MCP in opencode.json.
+
+keelyard init --agent opencode
+
+MCP tools cover proof, memory and code navigation. Every CLI command takes --json. Read what keelyard guarantees and what it doesn’t before you rely on it: snapshots undo files, not databases or deploys; proof is only as good as your tests.
+
+05 — Guides
+
+Questions people ask.
+
+Short, factual pages for the usual Claude Code, Codex and OpenCode questions. Limits are stated on each page.
+
+Prove tests passed
+
+Make Claude Code run tests before saying done, with a Stop hook the model cannot skip.
+
+Read the guide
+
+Undo without a commit
+
+Roll back Codex CLI changes, or any agent step, from a shadow git directory.
+
+Codex rollback · MCP rewind
+
+Fewer tokens
+
+Filter noisy tool output. Whole-session savings are measured on OpenCode; Claude Code is not measured yet.
+
+Token guide · vs rtk
+
+All guides and comparisons: Guides · Compare · FAQ.
+
+Star the repo.
+
+Open source, Apache-2.0. Source, issues and docs live on GitHub.
+
+github.com/akobirjontulqinovfuture/keelyard 
+
+Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt
+
+Promo music: “Mechanolith” by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+
+
+---
 
 ## FAQ
 
-### What is keelyard?
+URL: https://akobirjontulqinovfuture.github.io/keelyard-site/faq.html
+
+FAQ — keelyard
+
+Skip to content
+
+The gate
+FAQ
+Compare
+Guides
+Docs
+GitHub
+
+FAQ
+
+Common questions.
+
+Short answers. Fuller detail lives in the docs FAQ, guarantees and benchmarks.
+
+What is keelyard?
 
 keelyard is an open-source (Apache-2.0) command-line tool and MCP server that makes AI coding agents (Claude Code, Codex CLI and OpenCode) prove their work with a passing test run before they can finish, snapshots every edit so any step can be undone, and trims noisy tool output. It runs locally, with no telemetry.
 
-### How do I make Claude Code or Codex prove the tests pass before it says “done”?
+How do I make Claude Code or Codex prove the tests pass before it says “done”?
 
 Install keelyard and wire it into the project with pipx install keelyard, then keelyard init --agent claude (or --agent codex). This adds a Stop hook. When the agent changed files and tries to finish without a passing test run after its last edit, the hook blocks it and says what is missing. A test run in the agent's own shell counts as proof.
 
-### Can the agent cheat by deleting or weakening tests?
+Can the agent cheat by deleting or weakening tests?
 
 keelyard keeps the proof open when tests are deleted, when there are fewer test functions or assertions, when new skip, xfail or only markers appear, or when fewer tests run than before. It does not catch every weakening: changing an expected value still looks fine.
 
-### How do I roll back changes a Claude Code or Codex agent made?
+How do I roll back changes a Claude Code or Codex agent made?
 
 keelyard snapshots the project after every edit and shell command in a separate git directory (.keelyard/shadow.git), so your own .git is never touched. Use keelyard rewind list and keelyard rewind to <n>. A rewind first snapshots the current state, so it can be undone too. Snapshots hold files only: databases, pushed commits and package installs are not restored. Secrets such as .env and keys are never snapshotted.
 
-### How do I reduce the tokens a coding agent uses?
+How do I reduce the tokens a coding agent uses?
 
 keelyard's lean preset (the default for init) caps tool output, filters noisy logs (test runners, git, package managers) and gives the agent smaller code views. On a measured OpenCode 2 run with a free model, the lean preset cut whole-session input tokens 14.2× on a noisy 1,566-test task and 6.0× on a small 66-test task (5 baseline vs 3 lean runs, 15 October 2026; all tests passed). These are per-task measurements on our machines, not averages over real users. Claude Code and Codex token savings are not measured yet.
 
-### Does it need an API key or send my code anywhere?
+Does it need an API key or send my code anywhere?
 
 No. keelyard runs on your machine and makes no network calls, except to model endpoints you configure yourself for the optional swarm and coop commands. There is no telemetry.
 
-### Which agents and platforms are supported?
+Which agents and platforms are supported?
 
 Claude Code, Codex CLI and OpenCode, on Linux, macOS and Windows, with Python 3.11+. Claude Code and Codex are checked end to end in CI on every push with the real CLIs.
 
-### How is keelyard different from Claude Code /rewind or OpenCode /undo?
+How is keelyard different from Claude Code /rewind or OpenCode /undo?
 
 Those commands undo edits from that agent's own session. keelyard snapshots every edit and shell command, across Claude Code, Codex and OpenCode, in a separate .keelyard/shadow.git directory, and the rewind itself can be undone. It does not replace the built-in commands.
 
-### Does keelyard work with Cursor, Copilot or other agents?
+Does keelyard work with Cursor, Copilot or other agents?
 
 Not today. keelyard init wires Claude Code, Codex CLI and OpenCode only.
 
-### What if my project has no tests?
+What if my project has no tests?
 
 The proof gate can only check what your test suite checks. You can still use rewind (file snapshots) and output trimming.
 
-### Is keelyard a memory MCP server?
+Is keelyard a memory MCP server?
 
 No. Some MCP tools store or recall session memory. keelyard can search past sessions and add up usage from local logs, but its main job is the proof gate plus undo. A memory tool can be used next to it.
 
-### Is keelyard a sandbox or a security boundary?
+Is keelyard a sandbox or a security boundary?
 
 No. It runs as your user. Snapshots omit secrets such as .env and keys, but keelyard does not isolate the agent.
 
-### How do I remove it?
+What is the best MCP server to undo AI coding agent edits?
+
+There is no single best tool. keelyard is a local MCP server that snapshots every edit and shell command into .keelyard/shadow.git and exposes rewind_list and rewind_to for Claude Code, Codex CLI and OpenCode. Snapshots hold files only. It is not a sandbox, and it does not wire Cursor or Copilot. See undo AI coding agent edits.
+
+How do I make Claude Code run tests before saying done?
+
+Install keelyard and run keelyard init --agent claude. A Stop hook blocks the finish until a passing test run is recorded after the last edit. A line in CLAUDE.md is not enough, because the model can skip it. Proof is only as good as your tests. See the guide.
+
+How do I roll back Codex CLI changes without a git commit?
+
+Codex CLI has no built-in undo today. keelyard snapshots every edit and shell command into .keelyard/shadow.git, leaving your own .git alone. Use keelyard rewind list and keelyard rewind to <n>. Snapshots hold files only. See the guide.
+
+How do I reduce Claude Code token usage with output filters?
+
+keelyard init --preset lean caps tool output and filters noisy logs, keeping failures and file:line. Whole-session token cuts were measured on OpenCode 2 only (14.2× and 6.0× on two tasks, 15 October 2026). Claude Code and Codex token savings are not measured yet. If you only want filters, rtk does that job and was slightly tighter on our 8-command measurement. See the guide and keelyard vs rtk.
+
+How do I remove it?
 
 keelyard uninstall claude (or codex, opencode) restores the files init changed, byte for byte. keelyard uninstall --global does the same for user-level config. Then you can pipx uninstall keelyard and delete .keelyard/ if you want the snapshots gone.
 
+Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt
+
+
+---
+
 ## Compare
 
-Facts about other projects come from their own docs. Numbers are ours only where we say they were measured.
+URL: https://akobirjontulqinovfuture.github.io/keelyard-site/compare.html
 
-### vs doing nothing
+keelyard vs alternatives — compare
 
-You can already run tests, commit often, and use each agent's own undo. keelyard is for when that is not enough: the agent can still say "done" with red or unrun tests, delete a failing test, or make a mess you did not commit.
+Skip to content
 
-| Need | Without keelyard | With keelyard |
-|---|---|---|
-| Agent says "done" | You take its word, then run the tests yourself | It can't stop until tests pass on the current files; the proof is shown |
-| Agent says "all tests passed" when they didn't | Easy to miss in a long transcript | `keelyard audit` flags the claim against the recorded run |
-| Agent deletes or skips a failing test | Easy to miss in a long diff | Fewer tests, new skip/xfail or removed asserts keep the proof open |
-| A step breaks something | git stash / manual undo, if you committed in time | `keelyard rewind to <n>`, and the rewind itself can be undone |
-| 3,000 lines of passing test output | All of it goes into the context window | Errors, warnings and file:line kept, the rest collapsed |
+The gate
+FAQ
+Compare
+Guides
+Docs
+GitHub
+
+Compare
+
+keelyard vs the alternatives.
+
+Facts about other projects come from their own docs. Numbers are ours only where we say they were measured. The longer write-up is in the docs alternatives and landscape pages.
+
+Dedicated comparisons
+
+keelyard vs Claude Code /rewind — what built-in checkpoints restore, and what shell-made changes miss.
+
+keelyard vs Codex CLI undo — Codex has no built-in undo today; how to roll back files without a commit.
+
+keelyard vs rtk — token-saving output filters. On our 8-command measurement rtk was slightly tighter; keelyard also does proof and rewind.
+
+How-to guides for the same topics: Guides.
+
+vs doing nothing
+
+You can already run tests, commit often, and use each agent’s own undo. keelyard is for when that is not enough: the agent can still say “done” with red or unrun tests, delete a failing test, or make a mess you did not commit.
+
+Need
+Without keelyard
+With keelyard
+
+Agent says “done”
+You take its word, then run the tests yourself
+It can’t stop until tests pass on the current files; the proof is shown
+
+Agent says “all tests passed” when they didn’t
+Easy to miss in a long transcript
+keelyard audit flags the claim against the recorded run
+
+Agent deletes or skips a failing test
+Easy to miss in a long diff
+Fewer tests, new skip/xfail or removed asserts keep the proof open
+
+A step breaks something
+git stash / manual undo, if you committed in time
+keelyard rewind to <n>, and the rewind itself can be undone
+
+3,000 lines of passing test output
+All of it goes into the context window
+Errors, warnings and file:line kept, the rest collapsed
 
 If you already run the test suite yourself after every session and commit before each agent step, you may not need keelyard. If the project has no tests, the proof gate can only check what a test suite would have checked.
 
-### vs built-in undo and test running
+vs built-in undo and test running
 
-| Need | Built into the agent | What keelyard adds |
-|---|---|---|
-| Undo an edit | Claude Code has /rewind checkpoints and OpenCode has /undo, each for edits made in its own sessions | Snapshots after every edit and shell command, across all three agents, in a separate git dir; rewind is itself undoable |
-| Run tests | Every agent can run tests when it decides to | A Stop hook that blocks finishing until a passing run after the last edit is recorded, and keeps the proof open if tests were weakened |
-| Project rules | CLAUDE.md / AGENTS.md | A short block in those files plus hooks, so the rule is enforced, not only stated |
+Need
+Built into the agent
+What keelyard adds
+
+Undo an edit
+Claude Code has /rewind checkpoints and OpenCode has /undo, each for edits made in its own sessions
+Snapshots after every edit and shell command, across all three agents, in a separate git dir; rewind is itself undoable
+
+Run tests
+Every agent can run tests when it decides to
+A Stop hook that blocks finishing until a passing run after the last edit is recorded, and keeps the proof open if tests were weakened
+
+Project rules
+CLAUDE.md / AGENTS.md
+A short block in those files plus hooks, so the rule is enforced, not only stated
 
 Claude Code /rewind and OpenCode /undo stay useful. keelyard does not replace them.
 
-### vs output, context and memory tools
+vs output, context and memory tools
 
-- rtk: per-command output filters. On our 8 test commands we measured 56,522 → 5,747 tokens for rtk and 5,901 for keelyard. Use rtk if you only want output filtering. keelyard also does proof and rewind.
-- repomix, code2prompt: pack a repository into one prompt. Good for one-shot chats; keelyard instead gives the agent ranked slices during a session.
-- serena: symbol-level navigation and editing over LSP. Deeper code intelligence than keelyard's find_symbol.
-- ccusage: usage reports from local logs. keelyard's usage does a similar job across Claude Code, Codex and OpenCode.
-- claude-mem, projectmem and similar memory MCP servers: they store or recall session context. keelyard can search past sessions and add up usage from local logs, but that is not its main job. You can use a memory tool next to keelyard.
+rtk — per-command output filters. On our 8 test commands we measured 56,522 → 5,747 tokens for rtk and 5,901 for keelyard. Use rtk if you only want output filtering. keelyard also does proof and rewind.
 
-### When keelyard is not the right tool
+repomix, code2prompt — pack a repository into one prompt. Good for one-shot chats; keelyard instead gives the agent ranked slices during a session.
 
-- You need a sandbox. keelyard runs as your user and is not a security boundary.
-- Your project has no tests. The proof gate can only check what your test suite checks.
-- You need to undo database changes, deployments or pushed commits. Snapshots hold files only.
-- You only want output compression. rtk does that job, and on our 8-command measurement it was slightly tighter.
-- You use an agent keelyard does not wire. Today that is Claude Code, Codex CLI and OpenCode only.
+serena — symbol-level navigation and editing over LSP. Deeper code intelligence than keelyard’s find_symbol.
+
+ccusage — usage reports from local logs. keelyard’s usage does a similar job across Claude Code, Codex and OpenCode.
+
+claude-mem, projectmem and similar memory MCP servers — they store or recall session context. keelyard can search past sessions and add up usage from local logs, but that is not its main job. You can use a memory tool next to keelyard.
+
+When keelyard is not the right tool
+
+You need a sandbox. keelyard runs as your user and is not a security boundary.
+
+Your project has no tests. The proof gate can only check what your test suite checks.
+
+You need to undo database changes, deployments or pushed commits. Snapshots hold files only.
+
+You only want output compression. rtk does that job, and on our 8-command measurement it was slightly tighter.
+
+You use an agent keelyard does not wire. Today that is Claude Code, Codex CLI and OpenCode only.
+
+Read what keelyard guarantees and what it doesn’t before you rely on it.
+
+Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt
+
+
+---
+
+## Guides
+
+URL: https://akobirjontulqinovfuture.github.io/keelyard-site/guides.html
+
+Guides — how to prove, undo and save tokens with keelyard
+
+Skip to content
+
+The gate
+FAQ
+Compare
+Guides
+Docs
+GitHub
+
+Guides
+
+How to prove, undo and trim.
+
+Short guides for the questions people ask about Claude Code, Codex and OpenCode. Each one is factual and points at the full docs. keelyard is a local CLI and MCP server. It is not a sandbox, and it does not undo databases or pushed commits.
+
+How-to
+
+How to make Claude Code run tests before saying done
+
+A Stop hook blocks the finish until a passing test run is recorded after the last edit. The same gate wires Codex and OpenCode.
+
+How to roll back Codex CLI changes without a git commit
+
+Codex has no built-in undo today. keelyard snapshots every edit and shell command into a separate git directory.
+
+How to undo AI coding agent edits (MCP rewind)
+
+A local MCP server exposes rewind_list and rewind_to so you can restore files after any agent step, including shell-made changes.
+
+How to reduce Claude Code token usage
+
+Cap and filter noisy tool output. Whole-session savings are measured on OpenCode only; Claude Code and Codex are not measured yet.
+
+Compare
+
+keelyard vs Claude Code /rewind
+
+What built-in checkpoints restore, what they miss, and what keelyard adds. The built-in command stays useful.
+
+keelyard vs Codex CLI undo
+
+Codex’s experimental /undo was removed. How to roll back Codex file changes without committing first.
+
+keelyard vs rtk for token-saving filters
+
+On our 8-command measurement rtk was slightly tighter. keelyard also does a proof gate and rewind.
+
+All comparisons
+
+vs doing nothing, vs built-in undo, vs output, context and memory tools, and when keelyard is not the right tool.
+
+Also see the FAQ and the docs FAQ.
+
+Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt
+
+
+---
+
+## How to make Claude Code run tests before saying done
+
+URL: https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/make-claude-code-run-tests-before-done.html
+
+How to make Claude Code run tests before saying done — keelyard
+
+Skip to content
+
+The gate
+FAQ
+Compare
+Guides
+Docs
+GitHub
+
+How-to
+
+How to make Claude Code run tests before saying done.
+
+Don’t rely on a line in CLAUDE.md. Add a check the model cannot skip. keelyard installs a Stop hook in Claude Code (and the same gate in Codex CLI and OpenCode). If the agent changed files and there is no passing test run after its last edit, the hook blocks the finish and says what is missing.
+
+pipx install keelyard
+cd your-project
+keelyard init --agent claude
+keelyard doctor
+
+A test run in the agent’s own shell counts as proof. keelyard status shows what is proven and what is missing. keelyard uninstall claude restores the config files it changed, byte for byte.
+
+Why does Claude Code say “done” when the tests fail?
+
+The agent decides when to stop. Instructions like “always run the tests” in CLAUDE.md are advice, and they get skipped on long tasks or after compaction. A hook runs outside the model, so the finish condition is checked every time.
+
+What does the hook actually check?
+
+A passing test run on the current files, recorded after the last edit. keelyard also keeps the proof open when tests are deleted, when the number of test functions or assertions drops, when new skip, xfail or only markers appear, or when fewer tests run than before. It does not catch every weakening: changing an expected value to match wrong output still looks fine. If the project has no tests, the gate has nothing to check.
+
+How is this different from CI?
+
+CI still matters. It runs the full suite after the fact, usually on a pull request. keelyard moves the “did the tests pass after the last change?” check into the agent’s own loop, so the session cannot end on a red or unrun suite. It is not a replacement for CI or code review.
+
+Can the agent record what it verified?
+
+Yes. Over MCP (keelyard mcp), the agent can store the request as a checklist (proof_requirements), attach evidence per item (proof_check), run tests (proof_run_tests) and ask proof_status what is missing. keelyard init registers the server in .mcp.json for Claude Code.
+
+Is this checked against real Claude Code?
+
+Yes. Claude Code is run end to end in CI on every push, against a local scripted model (no API key): the gate blocks a finish without proof and opens after a passing run. The same is true for Codex CLI.
+
+Longer write-up: make an agent prove its work. Limits: guarantees. Two-minute Claude Code setup: docs. Related: vs Claude Code /rewind.
+
+Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt
+
+
+---
+
+## How to roll back Codex CLI changes without a git commit
+
+URL: https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/roll-back-codex-cli-changes.html
+
+How to roll back Codex CLI changes without a git commit — keelyard
+
+Skip to content
+
+The gate
+FAQ
+Compare
+Guides
+Docs
+GitHub
+
+How-to
+
+How to roll back Codex CLI changes without a git commit.
+
+Codex CLI has no built-in undo today: its experimental /undo was removed in 2026 (see openai/codex#9203). Git only helps if you committed first. keelyard snapshots the project after every edit and shell command into a separate git directory, so you can restore any step without touching your own .git.
+
+pipx install keelyard
+cd your-project
+keelyard init --agent codex --codex-project-mcp
+keelyard doctor
+# In Codex, type /hooks once to trust the hooks.
+# ... let the agent work ...
+keelyard rewind list
+keelyard rewind show 12
+keelyard rewind to 9
+
+A rewind first snapshots the current state, so it can be undone too. Files created after the target step are removed, and files deleted since then are restored.
+
+What does a snapshot hold?
+
+Project files only. Databases, pushed commits, package installs and anything outside the project are not restored. Files over 20 MB are skipped. Secrets such as .env and keys are never snapshotted. Snapshots follow .gitignore.
+
+Does keelyard touch my git repository?
+
+No. Snapshots go to .keelyard/shadow.git. Your .git, index, stash and branches are never read or written by rewind.
+
+How is this different from git stash or committing after every step?
+
+git stash / git checkout / git reset restore the last commit; work since then is lost, and untracked files need extra flags. Committing after every agent step works, but it makes a noisy history, and agents do not reliably commit. keelyard is the file timeline between “I have not committed yet” and “I want this step back.”
+
+Does the same rewind work for Claude Code and OpenCode?
+
+Yes. keelyard init (without --agent) wires all three. Snapshots cover edits and shell commands from each of them, in the same timeline. Claude Code also has built-in /rewind checkpoints, which stay useful for in-session undo of its own file-tool edits.
+
+Longer write-up: roll back Claude Code or Codex changes. Compare: vs Codex undo. Limits: guarantees.
+
+Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt
+
+
+---
+
+## How to undo AI coding agent edits
+
+URL: https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/undo-ai-coding-agent-edits.html
+
+How to undo AI coding agent edits with an MCP rewind server — keelyard
+
+Skip to content
+
+The gate
+FAQ
+Compare
+Guides
+Docs
+GitHub
+
+How-to
+
+How to undo AI coding agent edits.
+
+If you want an MCP server that can roll back what a coding agent just did, keelyard is one option: a local stdio server that snapshots every edit and shell command, then exposes rewind_list and rewind_to. It is not “the best” for every case — it holds files only, it is not a sandbox, and it wires Claude Code, Codex CLI and OpenCode, not Cursor or Copilot.
+
+pipx install keelyard
+cd your-project
+keelyard init
+keelyard doctor
+# ... let the agent work ...
+keelyard rewind list
+keelyard rewind to 3
+
+keelyard init registers keelyard mcp for the agents it finds. The same tools are available to the agent over MCP, and to you on the CLI. A rewind first snapshots the current state, so it can be undone too.
+
+What is the best MCP server to undo AI coding agent edits?
+
+There is no single best tool. Other undo or snapshot MCP servers exist; pick by what you need to restore and which agents you use. keelyard’s rewind is a file timeline in .keelyard/shadow.git (your own .git is not touched), covering Claude Code, Codex and OpenCode, including shell-made changes and untracked files. It also ships a proof gate (block “done” until tests pass) and optional output filters. If you only need undo, a dedicated rewind server may be enough. If you need to undo databases, deploys or pushed commits, no file-snapshot tool — including keelyard — will do that.
+
+Which MCP tools do the undo?
+
+Default tools include rewind_list and rewind_to. The server also exposes proof tools (proof_requirements, proof_check, proof_run_tests, proof_status) plus read_file, run_compact and find_symbol. It is listed in the official MCP Registry as io.github.akobirjontulqinovfuture/keelyard.
+
+What are the limits?
+
+Snapshots hold files only. Secrets such as .env and keys are never snapshotted. Files over 20 MB are skipped. keelyard runs as your user and is not a security boundary. keelyard rewind fork <n> ../attempt-b copies a step into another folder if you want to try a different approach.
+
+CLI guide: Rewind. MCP reference: MCP tools. Related: roll back Codex without a commit, vs Claude Code /rewind.
+
+Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt
+
+
+---
+
+## How to reduce Claude Code token usage
+
+URL: https://akobirjontulqinovfuture.github.io/keelyard-site/how-to/reduce-claude-code-token-usage.html
+
+How to reduce Claude Code token usage — keelyard lean filters
+
+Skip to content
+
+The gate
+FAQ
+Compare
+Guides
+Docs
+GitHub
+
+How-to
+
+How to reduce Claude Code token usage.
+
+Most tokens in a coding session go to tool output (test logs, installs, git progress) and to re-reading files. Cap and filter that output, avoid repeat reads, and give the agent a small map of the project. keelyard’s lean preset does this for Claude Code, Codex and OpenCode.
+
+pipx install keelyard
+cd your-project
+keelyard init --preset lean
+
+For Claude Code, lean sets BASH_MAX_OUTPUT_LENGTH=12000, MAX_MCP_OUTPUT_TOKENS=8000 and DISABLE_NON_ESSENTIAL_MODEL_CALLS=1 in .claude/settings.json (your own values win), adds a shell-output filter that keeps every failure and file:line but drops noise, and puts a file map in the session brief. keelyard uninstall claude removes only what it added.
+
+How much does it save?
+
+Honest answer: for Claude Code, not measured yet. What is measured:
+
+Output filtering (any agent): on the fixed log corpus shipped in the package, 8,887 → 4,253 approx tokens (−52%). Example: verbose failing pytest 1,811 → 658, git clone progress 2,101 → 220. Short logs stay the same. On 8 real commands (pytest, cargo, ruff, git log, and others) the filters saved 50,621 tokens. keelyard itself adds 2,103 tokens to a fresh session; that cost was repaid after 4 noisy commands (median) on our machines.
+
+Whole sessions on OpenCode: with lean v2, input tokens (cached + uncached) fell 14.2× on a task with a 1,566-test noisy suite (111,783 → 7,857 mean) and 6.0× on a small 66-test task (49,425 → 8,269), with all tests passing in every counted run. Conditions: one agent (OpenCode 2), one free model (opencode/big-pickle), 5 baseline and 3 lean runs per task, 15 October 2026. lean also turns off nine OpenCode built-in tools, which is a big part of the saving and means the agent can do less. Uncached input fell less (4.5× and 9.5×), and that is what paid models mostly bill.
+
+These are per-command and per-task measurements on our machines, not averages over real users. A session that runs no noisy command pays the 2,103 tokens and saves nothing.
+
+How do I reproduce the numbers?
+
+git clone https://github.com/akobirjontulqinovfuture/keelyard && cd keelyard
+pip install -e ".[dev]"
+make bench
+
+make bench is offline and recomputes the session table from committed raw logs. make bench-sessions reruns the real OpenCode sessions (free model, slow). If you measure Claude Code or Codex, the project asks you to share results, good or bad, via a GitHub issue.
+
+What else cuts Claude Code tokens without keelyard?
+
+Keep CLAUDE.md short; it is sent with every request.
+
+Ask for quiet test output (pytest -q, silent installs).
+
+/compact long sessions, or start a fresh session per task.
+
+If you only want per-command output filters, rtk does that job; on our 8-command measurement it was slightly tighter (56,522 → 5,747 tokens, vs 5,901 for keelyard).
+
+Full data: Benchmarks. Docs how-to: reduce Claude Code token usage. Compare: keelyard vs rtk.
+
+Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt
+
+
+---
+
+## keelyard vs Claude Code /rewind
+
+URL: https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-claude-code-rewind.html
+
+keelyard vs Claude Code /rewind — compare undo
+
+Skip to content
+
+The gate
+FAQ
+Compare
+Guides
+Docs
+GitHub
+
+Compare
+
+keelyard vs Claude Code /rewind.
+
+Claude Code’s built-in checkpoints stay useful. keelyard does not replace them. It adds a file timeline that also covers shell-made changes, works across Codex and OpenCode, and lives in a separate git directory.
+
+Need
+Claude Code /rewind
+keelyard rewind
+
+Undo an edit
+Files Claude edited with its file tools, per prompt; also the conversation
+Project files after every edit or shell command
+
+Shell-only changes
+Files changed only by Bash are not tracked
+Snapshotted after each shell command
+
+Subagent edits
+Most subagent edits are not restored
+Restored if they changed project files that were snapshotted
+
+Other agents
+Claude Code only
+Claude Code, Codex CLI and OpenCode share one timeline
+
+Your git repo
+Not a git history tool
+Writes only to .keelyard/shadow.git; your .git is never touched
+
+Undo the undo
+Depends on remaining checkpoints
+A rewind first snapshots the current state, so it can be undone
+
+Databases, deploys, pushed commits
+Not restored
+Not restored. Files only; files over 20 MB are skipped
+
+The Claude Code column follows Claude Code’s checkpointing docs. Use /rewind (or Esc twice) for quick in-session undo, git for real history, and keelyard for the gap between them.
+
+Does keelyard also stop “done” with failing tests?
+
+Yes, that is a separate feature. A Stop hook blocks the finish until a passing test run after the last edit is recorded. /rewind does not do that. See make Claude Code run tests before saying done.
+
+When is /rewind enough?
+
+When you only need to undo file-tool edits from the current Claude Code session, and you are not trying to roll back Bash-only changes or work from Codex or OpenCode in the same project.
+
+How-to: undo AI coding agent edits. Docs: roll back changes, alternatives.
+
+Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt
+
+
+---
+
+## keelyard vs Codex CLI undo
+
+URL: https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-codex-undo.html
+
+keelyard vs Codex CLI undo — roll back without a commit
+
+Skip to content
+
+The gate
+FAQ
+Compare
+Guides
+Docs
+GitHub
+
+Compare
+
+keelyard vs Codex CLI undo.
+
+Codex CLI does not currently ship an undo command. Its experimental /undo was removed in 2026 and Codex reports the feature as unavailable (openai/codex#9203). The practical options are git, or a separate snapshot tool such as keelyard.
+
+Option
+What it restores
+Gaps
+
+Codex /undo
+Nothing today
+Removed in 2026
+
+git stash / checkout / reset
+The last commit
+Work since the last commit is lost; untracked files need extra flags; easy to lose your own edits too
+
+Commit after every step
+Anything committed
+Noisy history, and agents do not reliably commit
+
+keelyard rewind
+Project files after every edit or shell command
+Files only: databases, pushed commits, package installs and anything outside the project are not restored; files over 20 MB are skipped
+
+keelyard snapshots go to .keelyard/shadow.git. Your own .git is never touched. In Codex, run keelyard init --agent codex --codex-project-mcp, then type /hooks once to trust the hooks. The Codex path is checked in CI against a real Codex CLI binary, with a local scripted model and no API key.
+
+Does keelyard also verify tests?
+
+Yes. The same install adds a Stop hook that blocks Codex from finishing until a passing test run after the last edit is recorded. That is separate from rewind. Proof is only as good as your tests.
+
+How-to: roll back Codex CLI changes without a git commit. Docs: Codex in 2 minutes.
+
+Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt
+
+
+---
+
+## keelyard vs rtk
+
+URL: https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-rtk.html
+
+keelyard vs rtk — token-saving output filters
+
+Skip to content
+
+The gate
+FAQ
+Compare
+Guides
+Docs
+GitHub
+
+Compare
+
+keelyard vs rtk.
+
+rtk is a per-command output filter. If you only want to shrink tool logs, use rtk. keelyard also filters output, and it adds a proof gate and file rewind for Claude Code, Codex and OpenCode.
+
+rtk
+keelyard
+
+Job
+Per-command output filters
+Proof gate and rewind, with output filters as part of the lean preset
+
+8-command measurement (ours)
+56,522 → 5,747 tokens
+56,522 → 5,901 tokens
+
+Whole-session token savings
+Not compared here
+Measured on OpenCode 2 only (14.2× and 6.0× on two tasks, 15 October 2026). Claude Code and Codex not measured yet
+
+Test proof / “don’t say done yet”
+No
+Stop hook blocks the finish until a passing run after the last edit
+
+Undo agent edits
+No
+keelyard rewind to <n> from .keelyard/shadow.git
+
+The 8-command numbers are our measurement, reported in the keelyard landscape and alternatives pages. They are not rtk’s own claim, and they are not averages over users. On that corpus rtk was slightly tighter.
+
+When to use which
+
+Only output compression → rtk (or keelyard’s filters if you already have it installed).
+
+Need the agent to prove tests passed, or to undo a step without a git commit → keelyard.
+
+You can use both; they are not mutually exclusive.
+
+How-to: reduce Claude Code token usage. Source: alternatives, benchmarks.
+
+Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt

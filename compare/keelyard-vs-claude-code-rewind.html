@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>keelyard vs Claude Code /rewind — compare undo</title>
+  <meta name="description" content="Compare keelyard rewind with Claude Code /rewind checkpoints: what each restores, what Bash and subagent edits miss, and when to use both.">
+  <meta name="theme-color" content="#111111">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-claude-code-rewind.html">
+  <link rel="describedby" href="https://akobirjontulqinovfuture.github.io/keelyard-site/llms.txt" type="text/markdown">
+  <meta property="og:title" content="keelyard vs Claude Code /rewind — compare undo">
+  <meta property="og:description" content="Compare keelyard rewind with Claude Code /rewind checkpoints: what each restores, what Bash and subagent edits miss, and when to use both.">
+  <meta property="og:image" content="https://akobirjontulqinovfuture.github.io/keelyard-site/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akobirjontulqinovfuture.github.io/keelyard-site/compare/keelyard-vs-claude-code-rewind.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png" sizes="32x32">
+  <link rel="preload" href="../assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="../index.html" aria-label="keelyard home">
+      <img src="../assets/lockup-dark.svg" alt="keelyard" width="148" height="28">
+    </a>
+    <nav class="nav__links">
+      <a href="../index.html#story">The gate</a>
+      <a class="nav__page" href="../faq.html">FAQ</a>
+      <a class="nav__page" href="../compare.html" aria-current="page">Compare</a>
+      <a class="nav__page" href="../guides.html">Guides</a>
+      <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a>
+      <a class="nav__gh" href="https://github.com/akobirjontulqinovfuture/keelyard">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <p class="eyebrow">Compare</p>
+    <h1>keelyard vs Claude Code /rewind.</h1>
+    <p class="lede">Claude Code’s built-in checkpoints stay useful. keelyard does not replace them. It adds a file timeline that also covers shell-made changes, works across Codex and OpenCode, and lives in a separate git directory.</p>
+
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr><th>Need</th><th>Claude Code /rewind</th><th>keelyard rewind</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Undo an edit</td><td>Files Claude edited with its file tools, per prompt; also the conversation</td><td>Project files after every edit or shell command</td></tr>
+          <tr><td>Shell-only changes</td><td>Files changed only by Bash are not tracked</td><td>Snapshotted after each shell command</td></tr>
+          <tr><td>Subagent edits</td><td>Most subagent edits are not restored</td><td>Restored if they changed project files that were snapshotted</td></tr>
+          <tr><td>Other agents</td><td>Claude Code only</td><td>Claude Code, Codex CLI and OpenCode share one timeline</td></tr>
+          <tr><td>Your git repo</td><td>Not a git history tool</td><td>Writes only to <code>.keelyard/shadow.git</code>; your <code>.git</code> is never touched</td></tr>
+          <tr><td>Undo the undo</td><td>Depends on remaining checkpoints</td><td>A rewind first snapshots the current state, so it can be undone</td></tr>
+          <tr><td>Databases, deploys, pushed commits</td><td>Not restored</td><td>Not restored. Files only; files over 20 MB are skipped</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The Claude Code column follows <a href="https://code.claude.com/docs/en/checkpointing">Claude Code’s checkpointing docs</a>. Use <code>/rewind</code> (or Esc twice) for quick in-session undo, git for real history, and keelyard for the gap between them.</p>
+
+    <h2>Does keelyard also stop “done” with failing tests?</h2>
+    <p>Yes, that is a separate feature. A Stop hook blocks the finish until a passing test run after the last edit is recorded. <code>/rewind</code> does not do that. See <a href="../how-to/make-claude-code-run-tests-before-done.html">make Claude Code run tests before saying done</a>.</p>
+
+    <h2>When is /rewind enough?</h2>
+    <p>When you only need to undo file-tool edits from the current Claude Code session, and you are not trying to roll back Bash-only changes or work from Codex or OpenCode in the same project.</p>
+
+    <p class="fine">How-to: <a href="../how-to/undo-ai-coding-agent-edits.html">undo AI coding agent edits</a>. Docs: <a href="https://akobirjontulqinovfuture.github.io/keelyard/how-to/roll-back-claude-code-codex-changes/">roll back changes</a>, <a href="https://akobirjontulqinovfuture.github.io/keelyard/alternatives/">alternatives</a>.</p>
+  </main>
+
+  <footer class="foot">
+    <a class="nav__brand" href="../index.html"><img src="../assets/lockup-dark.svg" alt="keelyard" width="148" height="28"></a>
+    <p>Apache-2.0 · Local only · No telemetry · <a href="../faq.html">FAQ</a> · <a href="../compare.html">Compare</a> · <a href="../guides.html">Guides</a> · <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a> · <a href="https://pypi.org/project/keelyard/">PyPI</a> · <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/LICENSE">License</a> · <a href="../llms.txt">llms.txt</a></p>
+  </footer>
+</body>
+</html>
