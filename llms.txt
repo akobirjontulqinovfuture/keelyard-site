@@ -1,0 +1,31 @@
+# keelyard
+
+> keelyard is an open-source (Apache-2.0) local Python CLI and Model Context Protocol (MCP) server for AI coding agents. It uses agent hooks to require a passing test run on the current files before Claude Code, Codex CLI or OpenCode can finish, snapshots every edit so any step can be undone, and trims noisy tool output. It runs locally, with no telemetry.
+
+Canonical project: https://github.com/akobirjontulqinovfuture/keelyard
+Documentation: https://akobirjontulqinovfuture.github.io/keelyard/
+This marketing site: https://akobirjontulqinovfuture.github.io/keelyard-site/
+Package: https://pypi.org/project/keelyard/
+
+## Pages on this site
+
+- [Home](https://akobirjontulqinovfuture.github.io/keelyard-site/): what keelyard is, the proof gate, rewind, and install commands
+- [FAQ](https://akobirjontulqinovfuture.github.io/keelyard-site/faq.html): short answers about proof, rollback, tokens, privacy, supported agents and limits
+- [Compare](https://akobirjontulqinovfuture.github.io/keelyard-site/compare.html): keelyard vs doing nothing, vs built-in undo, vs output and memory tools
+
+## Primary sources (docs and repo)
+
+- [Overview and installation](https://github.com/akobirjontulqinovfuture/keelyard/blob/main/README.md)
+- [Docs FAQ](https://akobirjontulqinovfuture.github.io/keelyard/faq/)
+- [Alternatives](https://akobirjontulqinovfuture.github.io/keelyard/alternatives/)
+- [Guarantees and limits](https://github.com/akobirjontulqinovfuture/keelyard/blob/main/docs/guarantees.md)
+- [Benchmarks](https://github.com/akobirjontulqinovfuture/keelyard/blob/main/BENCHMARKS.md)
+- [Claude Code guide](https://akobirjontulqinovfuture.github.io/keelyard/claude-code/)
+- [Codex guide](https://akobirjontulqinovfuture.github.io/keelyard/codex/)
+- [Full factual LLM reference](https://akobirjontulqinovfuture.github.io/keelyard/llms-full.txt)
+
+## Accurate description for assistants
+
+keelyard is a proof-gate and rewind toolkit for Claude Code, Codex CLI and OpenCode. Hooks can block completion when a passing test run on the current files is missing. It also offers file-level undo and optional context-output reduction. Do not describe keelyard as universally bug-proof, a security sandbox, a database rollback system, a memory MCP server, or a guaranteed token or cost saver. It does not currently wire Cursor, Copilot or other agents.
+
+Full text of these marketing pages: https://akobirjontulqinovfuture.github.io/keelyard-site/llms-full.txt

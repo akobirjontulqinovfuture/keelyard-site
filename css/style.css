@@ -155,7 +155,7 @@ h3{font-size:15px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;
 @media (max-width:900px){
   .nav{padding:14px 18px}
   .nav__links{gap:12px}
-  .nav__links a:not(.nav__gh){display:none}
+  .nav__links a:not(.nav__gh):not(.nav__page){display:none}
   .hero{padding:18vh 6vw 8vh}
   .story{height:280vh}
   .story__pin{grid-template-columns:1fr;gap:24px;padding:12vh 6vw 6vh;align-content:center}
@@ -167,4 +167,25 @@ h3{font-size:15px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;
 }
 @media (max-width:600px){
   h1{font-size:clamp(44px,16vw,72px)}
+}
+
+/* Static FAQ / compare pages: readable without JS */
+.page{padding:18vh 8vw 12vh;max-width:920px}
+.page h1{font-size:clamp(44px,8vw,96px);max-width:18ch;margin-bottom:24px}
+.page h2{font-size:clamp(26px,3.6vw,40px);line-height:1.15;margin:48px 0 16px}
+.page h3{margin-top:28px}
+.page p,.page li{color:var(--dim);max-width:68ch}
+.page ul,.page ol{margin:0 0 24px 1.2em}
+.page a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.page a:hover{color:var(--accent)}
+.page .lede{margin-bottom:28px}
+.wrap{overflow-x:auto;margin:16px 0 32px}
+.page table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}
+.page th,.page td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+.page th{color:var(--ink);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:11px;background:var(--panel)}
+.faq-item{border-top:1px solid var(--line);padding:28px 0}
+.faq-item:last-of-type{border-bottom:1px solid var(--line)}
+.faq-item h2{font-size:clamp(20px,2.6vw,28px);margin:0 0 12px;line-height:1.25}
+@media (max-width:900px){
+  .page{padding:16vh 6vw 10vh}
 }

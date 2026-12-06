@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>keelyard vs alternatives — compare</title>
+  <meta name="description" content="Honest comparison: keelyard vs using only your coding agent, vs built-in undo, and vs output, context and memory tools. When keelyard is not the right tool.">
+  <meta name="theme-color" content="#111111">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://akobirjontulqinovfuture.github.io/keelyard-site/compare.html">
+  <link rel="describedby" href="https://akobirjontulqinovfuture.github.io/keelyard-site/llms.txt" type="text/markdown">
+  <meta property="og:title" content="keelyard vs alternatives — compare">
+  <meta property="og:description" content="Honest comparison: keelyard vs using only your coding agent, vs built-in undo, and vs output, context and memory tools. When keelyard is not the right tool.">
+  <meta property="og:image" content="https://akobirjontulqinovfuture.github.io/keelyard-site/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://akobirjontulqinovfuture.github.io/keelyard-site/compare.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/favicon-32.png" sizes="32x32">
+  <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="index.html" aria-label="keelyard home">
+      <img src="assets/lockup-dark.svg" alt="keelyard" width="148" height="28">
+    </a>
+    <nav class="nav__links">
+      <a href="index.html#story">The gate</a>
+      <a class="nav__page" href="faq.html">FAQ</a>
+      <a class="nav__page" href="compare.html" aria-current="page">Compare</a>
+      <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a>
+      <a class="nav__gh" href="https://github.com/akobirjontulqinovfuture/keelyard">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <p class="eyebrow">Compare</p>
+    <h1>keelyard vs the alternatives.</h1>
+    <p class="lede">Facts about other projects come from their own docs. Numbers are ours only where we say they were measured. The longer write-up is in the <a href="https://akobirjontulqinovfuture.github.io/keelyard/alternatives/">docs alternatives</a> and <a href="https://akobirjontulqinovfuture.github.io/keelyard/landscape/">landscape</a> pages.</p>
+
+    <h2>vs doing nothing</h2>
+    <p>You can already run tests, commit often, and use each agent’s own undo. keelyard is for when that is not enough: the agent can still say “done” with red or unrun tests, delete a failing test, or make a mess you did not commit.</p>
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr><th>Need</th><th>Without keelyard</th><th>With keelyard</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Agent says “done”</td><td>You take its word, then run the tests yourself</td><td>It can’t stop until tests pass on the current files; the proof is shown</td></tr>
+          <tr><td>Agent says “all tests passed” when they didn’t</td><td>Easy to miss in a long transcript</td><td><code>keelyard audit</code> flags the claim against the recorded run</td></tr>
+          <tr><td>Agent deletes or skips a failing test</td><td>Easy to miss in a long diff</td><td>Fewer tests, new <code>skip</code>/<code>xfail</code> or removed asserts keep the proof open</td></tr>
+          <tr><td>A step breaks something</td><td><code>git stash</code> / manual undo, if you committed in time</td><td><code>keelyard rewind to &lt;n&gt;</code>, and the rewind itself can be undone</td></tr>
+          <tr><td>3,000 lines of passing test output</td><td>All of it goes into the context window</td><td>Errors, warnings and <code>file:line</code> kept, the rest collapsed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If you already run the test suite yourself after every session and commit before each agent step, you may not need keelyard. If the project has no tests, the proof gate can only check what a test suite would have checked.</p>
+
+    <h2>vs built-in undo and test running</h2>
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr><th>Need</th><th>Built into the agent</th><th>What keelyard adds</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Undo an edit</td><td>Claude Code has <code>/rewind</code> checkpoints and OpenCode has <code>/undo</code>, each for edits made in its own sessions</td><td>Snapshots after every edit and shell command, across all three agents, in a separate git dir; rewind is itself undoable</td></tr>
+          <tr><td>Run tests</td><td>Every agent can run tests when it decides to</td><td>A Stop hook that blocks finishing until a passing run after the last edit is recorded, and keeps the proof open if tests were weakened</td></tr>
+          <tr><td>Project rules</td><td><code>CLAUDE.md</code> / <code>AGENTS.md</code></td><td>A short block in those files plus hooks, so the rule is enforced, not only stated</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Claude Code <code>/rewind</code> and OpenCode <code>/undo</code> stay useful. keelyard does not replace them.</p>
+
+    <h2>vs output, context and memory tools</h2>
+    <ul>
+      <li><strong>rtk</strong> — per-command output filters. On our 8 test commands we measured 56,522 → 5,747 tokens for rtk and 5,901 for keelyard. Use rtk if you only want output filtering. keelyard also does proof and rewind.</li>
+      <li><strong>repomix</strong>, <strong>code2prompt</strong> — pack a repository into one prompt. Good for one-shot chats; keelyard instead gives the agent ranked slices during a session.</li>
+      <li><strong>serena</strong> — symbol-level navigation and editing over LSP. Deeper code intelligence than keelyard’s <code>find_symbol</code>.</li>
+      <li><strong>ccusage</strong> — usage reports from local logs. keelyard’s <code>usage</code> does a similar job across Claude Code, Codex and OpenCode.</li>
+      <li><strong>claude-mem</strong>, <strong>projectmem</strong> and similar memory MCP servers — they store or recall session context. keelyard can search past sessions and add up usage from local logs, but that is not its main job. You can use a memory tool next to keelyard.</li>
+    </ul>
+
+    <h2>When keelyard is not the right tool</h2>
+    <ul>
+      <li>You need a sandbox. keelyard runs as your user and is not a security boundary.</li>
+      <li>Your project has no tests. The proof gate can only check what your test suite checks.</li>
+      <li>You need to undo database changes, deployments or pushed commits. Snapshots hold files only.</li>
+      <li>You only want output compression. rtk does that job, and on our 8-command measurement it was slightly tighter.</li>
+      <li>You use an agent keelyard does not wire. Today that is Claude Code, Codex CLI and OpenCode only.</li>
+    </ul>
+    <p class="fine">Read <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/docs/guarantees.md">what keelyard guarantees and what it doesn’t</a> before you rely on it.</p>
+  </main>
+
+  <footer class="foot">
+    <a class="nav__brand" href="index.html"><img src="assets/lockup-dark.svg" alt="keelyard" width="148" height="28"></a>
+    <p>Apache-2.0 · Local only · No telemetry · <a href="faq.html">FAQ</a> · <a href="compare.html">Compare</a> · <a href="https://akobirjontulqinovfuture.github.io/keelyard/">Docs</a> · <a href="https://pypi.org/project/keelyard/">PyPI</a> · <a href="https://github.com/akobirjontulqinovfuture/keelyard/blob/main/LICENSE">License</a> · <a href="llms.txt">llms.txt</a></p>
+  </footer>
+</body>
+</html>
