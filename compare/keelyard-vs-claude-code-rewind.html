@@ -54,7 +54,7 @@
           <tr><td>Subagent edits</td><td>Most subagent edits are not restored</td><td>Restored if they changed project files that were snapshotted</td></tr>
           <tr><td>Other agents</td><td>Claude Code only</td><td>Claude Code, Codex CLI and OpenCode share one timeline</td></tr>
           <tr><td>Your git repo</td><td>Not a git history tool</td><td>Writes only to <code>.keelyard/shadow.git</code>; your <code>.git</code> is never touched</td></tr>
-          <tr><td>Undo the undo</td><td>Depends on remaining checkpoints</td><td>A rewind first snapshots the current state, so it can be undone</td></tr>
+          <tr><td>Undo the undo</td><td>Depends on remaining checkpoints</td><td>A rewind first snapshots the current state, so it can be undone; <code>keelyard rewind undo</code> takes the last rewind back. <code>keelyard rewind to &lt;n&gt; --dry-run</code> lists the files a rewind would change first (both on GitHub <code>main</code>, 1.3.1; not in PyPI 1.2.1)</td></tr>
           <tr><td>Databases, deploys, pushed commits</td><td>Not restored</td><td>Not restored. Files only; files over 20 MB are skipped</td></tr>
         </tbody>
       </table>

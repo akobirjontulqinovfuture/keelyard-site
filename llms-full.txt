@@ -238,6 +238,14 @@ How do I remove it?
 
 keelyard uninstall claude (or codex, opencode) restores the files init changed, byte for byte. keelyard uninstall --global does the same for user-level config. Then you can pipx uninstall keelyard and delete .keelyard/ if you want the snapshots gone.
 
+How do I see how many tokens my coding agent saved?
+
+Run keelyard gain in your project. It adds up, on your machine, the estimated tokens keelyard kept out of the model’s context (filtered shell output, keelyard run, skipped repeat reads, and diffs sent instead of rereads), today and all time, plus the test runs it recorded, the “done” claims the proof gate held back, and the steps you can undo. --global covers every project on the machine and --json is for scripts. The token numbers are estimates (about 4 characters per token), and nothing is sent anywhere. keelyard gain is on GitHub main (1.3.1); PyPI still has 1.2.1, which does not include it. To use it now: pipx install git+https://github.com/akobirjontulqinovfuture/keelyard.
+
+How do I install keelyard as a Claude Code plugin?
+
+Inside Claude Code, run /plugin marketplace add akobirjontulqinovfuture/keelyard, then /plugin install keelyard@keelyard. The plugin registers the same hooks as keelyard install claude and the keelyard MCP server, adds /keelyard:gain, /keelyard:prove and /keelyard:undo, and writes no files into your project except `.keelyard/`. It calls the keelyard CLI (or uvx/pipx if it is not installed), so install that too. If keelyard install claude already wired the project, the plugin stays quiet there, so no hook runs twice. Remove it with /plugin uninstall keelyard@keelyard.
+
 Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt
 
 
@@ -561,6 +569,14 @@ keelyard rewind to 3
 
 keelyard init registers keelyard mcp for the agents it finds. The same tools are available to the agent over MCP, and to you on the CLI. A rewind first snapshots the current state, so it can be undone too.
 
+Can I preview a rewind or undo a rewind?
+
+Yes, from the command line. keelyard rewind to <n> --dry-run lists the files a rewind would restore or remove and touches nothing. After a rewind, keelyard rewind undo takes that last rewind back: it goes to the snapshot keelyard saved just before the rewind. These commands are on GitHub main (1.3.1); PyPI still has 1.2.1, which does not include them.
+
+keelyard rewind to 3 --dry-run   # show the files it would change, touch nothing
+keelyard rewind to 3
+keelyard rewind undo             # take back the last rewind
+
 What is the best MCP server to undo AI coding agent edits?
 
 There is no single best tool. Other undo or snapshot MCP servers exist; pick by what you need to restore and which agents you use. keelyard’s rewind is a file timeline in .keelyard/shadow.git (your own .git is not touched), covering Claude Code, Codex and OpenCode, including shell-made changes and untracked files. It also ships a proof gate (block “done” until tests pass) and optional output filters. If you only need undo, a dedicated rewind server may be enough. If you need to undo databases, deploys or pushed commits, no file-snapshot tool — including keelyard — will do that.
@@ -616,6 +632,10 @@ Output filtering (any agent): on the fixed log corpus shipped in the package, 8,
 Whole sessions on OpenCode: with lean v2, input tokens (cached + uncached) fell 14.2× on a task with a 1,566-test noisy suite (111,783 → 7,857 mean) and 6.0× on a small 66-test task (49,425 → 8,269), with all tests passing in every counted run. Conditions: one agent (OpenCode 2), one free model (opencode/big-pickle), 5 baseline and 3 lean runs per task, 15 October 2026. lean also turns off nine OpenCode built-in tools, which is a big part of the saving and means the agent can do less. Uncached input fell less (4.5× and 9.5×), and that is what paid models mostly bill.
 
 These are per-command and per-task measurements on our machines, not averages over real users. A session that runs no noisy command pays the 2,103 tokens and saves nothing.
+
+How do I see how many tokens keelyard kept out of context?
+
+Run keelyard gain in your project. It adds up a local record of the estimated tokens keelyard kept out of the model’s context (filtered shell output, keelyard run, skipped repeat reads, and diffs sent instead of rereads), today and all time, plus recorded test runs, “done” claims the proof gate held back, and the steps you can undo. keelyard gain --global covers every project on the machine; --json is for scripts. The token numbers are estimates (about 4 characters per token) of what the model would have read versus what it did read. They are your own project’s count, not a benchmark. KEELYARD_NO_GAIN=1 turns the record off, and nothing is sent anywhere. keelyard gain is on GitHub main (1.3.1); PyPI still has 1.2.1, which does not include it.
 
 How do I reproduce the numbers?
 
@@ -689,7 +709,7 @@ Writes only to .keelyard/shadow.git; your .git is never touched
 
 Undo the undo
 Depends on remaining checkpoints
-A rewind first snapshots the current state, so it can be undone
+A rewind first snapshots the current state, so it can be undone; keelyard rewind undo takes the last rewind back. keelyard rewind to <n> --dry-run lists the files a rewind would change first (both on GitHub main, 1.3.1; not in PyPI 1.2.1)
 
 Databases, deploys, pushed commits
 Not restored
@@ -809,6 +829,9 @@ Stop hook blocks the finish until a passing run after the last edit
 Undo agent edits
 No
 keelyard rewind to <n> from .keelyard/shadow.git
+Local savings report
+Not compared here
+keelyard gain: estimated tokens kept out of context, recorded test runs, “done” claims held back, undoable steps (GitHub main, 1.3.1; not in PyPI 1.2.1)
 
 The 8-command numbers are our measurement, reported in the keelyard landscape and alternatives pages. They are not rtk’s own claim, and they are not averages over users. On that corpus rtk was slightly tighter.
 
