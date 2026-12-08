@@ -155,6 +155,22 @@
     },
     {
       "@type": "Question",
+      "name": "How do I see how many tokens my coding agent saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run keelyard gain in your project. It adds up, on your machine, the estimated tokens keelyard kept out of the model’s context (filtered shell output, keelyard run, skipped repeat reads, and diffs sent instead of rereads), today and all time, plus the test runs it recorded, the “done” claims the proof gate held back, and the steps you can undo. --global covers every project on the machine and --json is for scripts. The token numbers are estimates (about 4 characters per token), and nothing is sent anywhere. keelyard gain is on GitHub main (1.3.1); PyPI still has 1.2.1, which does not include it. To use it now: pipx install git+https://github.com/akobirjontulqinovfuture/keelyard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install keelyard as a Claude Code plugin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inside Claude Code, run /plugin marketplace add akobirjontulqinovfuture/keelyard, then /plugin install keelyard@keelyard. The plugin registers the same hooks as keelyard install claude and the keelyard MCP server, adds /keelyard:gain, /keelyard:prove and /keelyard:undo, and writes no files into your project except <code>.keelyard/</code>. It calls the keelyard CLI (or uvx/pipx if it is not installed), so install that too. If keelyard install claude already wired the project, the plugin stays quiet there, so no hook runs twice. Remove it with /plugin uninstall keelyard@keelyard."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "How do I remove it?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -249,6 +265,14 @@
     <article class="faq-item" id="q16">
       <h2>How do I reduce Claude Code token usage with output filters?</h2>
       <p>keelyard init --preset lean caps tool output and filters noisy logs, keeping failures and file:line. Whole-session token cuts were measured on OpenCode 2 only (14.2× and 6.0× on two tasks, 15 October 2026). Claude Code and Codex token savings are not measured yet. If you only want filters, rtk does that job and was slightly tighter on our 8-command measurement. See <a href="how-to/reduce-claude-code-token-usage.html">the guide</a> and <a href="compare/keelyard-vs-rtk.html">keelyard vs rtk</a>.</p>
+    </article>
+    <article class="faq-item" id="q18">
+      <h2>How do I see how many tokens my coding agent saved?</h2>
+      <p>Run <code>keelyard gain</code> in your project. It adds up, on your machine, the estimated tokens keelyard kept out of the model’s context (filtered shell output, <code>keelyard run</code>, skipped repeat reads, and diffs sent instead of rereads), today and all time, plus the test runs it recorded, the “done” claims the proof gate held back, and the steps you can undo. <code>--global</code> covers every project on the machine and <code>--json</code> is for scripts. The token numbers are estimates (about 4 characters per token), and nothing is sent anywhere. <code>keelyard gain</code> is on GitHub <code>main</code> (1.3.1); PyPI still has 1.2.1, which does not include it. To use it now: <code>pipx install git+https://github.com/akobirjontulqinovfuture/keelyard</code>.</p>
+    </article>
+    <article class="faq-item" id="q19">
+      <h2>How do I install keelyard as a Claude Code plugin?</h2>
+      <p>Inside Claude Code, run <code>/plugin marketplace add akobirjontulqinovfuture/keelyard</code>, then <code>/plugin install keelyard@keelyard</code>. The plugin registers the same hooks as <code>keelyard install claude</code> and the keelyard MCP server, adds <code>/keelyard:gain</code>, <code>/keelyard:prove</code> and <code>/keelyard:undo</code>, and writes no files into your project except <code>.keelyard/</code>. It calls the <code>keelyard</code> CLI (or <code>uvx</code>/<code>pipx</code> if it is not installed), so install that too. If <code>keelyard install claude</code> already wired the project, the plugin stays quiet there, so no hook runs twice. Remove it with <code>/plugin uninstall keelyard@keelyard</code>.</p>
     </article>
     <article class="faq-item" id="q17">
       <h2>How do I remove it?</h2>
