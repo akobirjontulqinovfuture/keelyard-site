@@ -171,6 +171,14 @@
     },
     {
       "@type": "Question",
+      "name": "What are the /keesite and /keepromo slash commands?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "keelyard install copies two skills that ship with keelyard into the agent's slash-command folder: Claude Code .claude/commands/<name>.md, Codex .codex/prompts/<name>.md, and OpenCode .opencode/command/<name>.md. With --global, they go in the user-level command folders instead. /keesite asks the agent to build a website for the current project from facts in the repo. /keepromo asks the agent to make a 16:9 promo ad and short 9:16 vertical stories for the current project, also from project facts only. keelyard uninstall removes those copies and restores a file that was already there, unless the user edited it. keelyard doctor reports each command. These commands are on GitHub main; PyPI still has 1.2.1."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "How do I remove it?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -273,6 +281,10 @@
     <article class="faq-item" id="q19">
       <h2>How do I install keelyard as a Claude Code plugin?</h2>
       <p>Inside Claude Code, run <code>/plugin marketplace add akobirjontulqinovfuture/keelyard</code>, then <code>/plugin install keelyard@keelyard</code>. The plugin registers the same hooks as <code>keelyard install claude</code> and the keelyard MCP server, adds <code>/keelyard:gain</code>, <code>/keelyard:prove</code> and <code>/keelyard:undo</code>, and writes no files into your project except <code>.keelyard/</code>. It calls the <code>keelyard</code> CLI (or <code>uvx</code>/<code>pipx</code> if it is not installed), so install that too. If <code>keelyard install claude</code> already wired the project, the plugin stays quiet there, so no hook runs twice. Remove it with <code>/plugin uninstall keelyard@keelyard</code>.</p>
+    </article>
+    <article class="faq-item" id="q20">
+      <h2>What are the /keesite and /keepromo slash commands?</h2>
+      <p><code>keelyard install</code> copies two skills that ship with keelyard into the agent's slash-command folder: Claude Code <code>.claude/commands/&lt;name&gt;.md</code>, Codex <code>.codex/prompts/&lt;name&gt;.md</code>, and OpenCode <code>.opencode/command/&lt;name&gt;.md</code>. With <code>--global</code>, they go in the user-level command folders instead. <code>/keesite</code> asks the agent to build a website for the current project from facts in the repo. <code>/keepromo</code> asks the agent to make a 16:9 promo ad and short 9:16 vertical stories for the current project, also from project facts only. <code>keelyard uninstall</code> removes those copies and restores a file that was already there, unless the user edited it. <code>keelyard doctor</code> reports each command. These commands are on GitHub <code>main</code>; PyPI still has 1.2.1.</p>
     </article>
     <article class="faq-item" id="q17">
       <h2>How do I remove it?</h2>
