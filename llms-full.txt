@@ -246,6 +246,10 @@ How do I install keelyard as a Claude Code plugin?
 
 Inside Claude Code, run /plugin marketplace add akobirjontulqinovfuture/keelyard, then /plugin install keelyard@keelyard. The plugin registers the same hooks as keelyard install claude and the keelyard MCP server, adds /keelyard:gain, /keelyard:prove and /keelyard:undo, and writes no files into your project except `.keelyard/`. It calls the keelyard CLI (or uvx/pipx if it is not installed), so install that too. If keelyard install claude already wired the project, the plugin stays quiet there, so no hook runs twice. Remove it with /plugin uninstall keelyard@keelyard.
 
+What are the /keesite and /keepromo slash commands?
+
+keelyard install copies two skills that ship with keelyard into the agent's slash-command folder: Claude Code .claude/commands/<name>.md, Codex .codex/prompts/<name>.md, and OpenCode .opencode/command/<name>.md. With --global, they go in the user-level command folders instead. /keesite asks the agent to build a website for the current project from facts in the repo. /keepromo asks the agent to make a 16:9 promo ad and short 9:16 vertical stories for the current project, also from project facts only. keelyard uninstall removes those copies and restores a file that was already there, unless the user edited it. keelyard doctor reports each command. These commands are on GitHub main; PyPI still has 1.2.1.
+
 Apache-2.0 · Local only · No telemetry · FAQ · Compare · Guides · Docs · PyPI · License · llms.txt
 
 
